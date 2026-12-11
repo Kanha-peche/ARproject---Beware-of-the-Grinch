@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.unity.device-simulator.devices": "1.0.1",
     "com.unity.feature.development": "1.0.2",
     "com.unity.learn.iet-framework": "5.0.4",
     "com.unity.mobile.android-logcat": "1.4.7",
@@ -10,7 +11,6 @@
     "com.unity.xr.arfoundation": "6.3.5",
     "com.unity.xr.arkit": "6.3.5",
     "com.unity.xr.interaction.toolkit": "3.3.2",
-    "wu.yize.gsplat": "file:C:/Users/VAISSAIRE/Desktop/RecoveredData/RecoveredDataENSAM3D/Stanislas_DOCUMENTS/Projets/Projet RA/gsplat-unity-main",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
