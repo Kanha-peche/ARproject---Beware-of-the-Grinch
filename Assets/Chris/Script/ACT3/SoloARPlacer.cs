@@ -42,7 +42,16 @@ public class SoloARPlacer : MonoBehaviour
                     spawnRot = Quaternion.LookRotation(lookDir);
             }
 
-            Instantiate(bombPrefab, hitPose.position, spawnRot);
+            GameObject bomb = Instantiate(bombPrefab, hitPose.position, spawnRot);
+
+            // remonte l'ensemble pour que la piece la plus basse touche le sol
+            float bottom = float.MaxValue;
+            foreach (MeshRenderer r in bomb.GetComponentsInChildren<MeshRenderer>())
+                bottom = Mathf.Min(bottom, r.bounds.min.y);
+
+            if (bottom < float.MaxValue)
+                bomb.transform.position += Vector3.up * (hitPose.position.y - bottom);
+
             isPlaced = true;
 
             // Hide detected planes so they don't clutter the scene or block visuals
