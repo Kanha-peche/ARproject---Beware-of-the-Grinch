@@ -10,7 +10,9 @@
         "dependencies": [
           {
             "name": "Animator",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Act3_Bomb_Test.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -23,6 +25,14 @@
           {
             "name": "AnimatorOverrideController",
             "scenes": [],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "Avatar",
+            "scenes": [
+              "Assets/Scenes/Act3_Bomb_Test.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -227,7 +237,9 @@
           },
           {
             "name": "LightingSettings",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Act3_Bomb_Test.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -407,7 +419,9 @@
           },
           {
             "name": "SkinnedMeshRenderer",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Act3_Bomb_Test.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -962,13 +976,17 @@
           },
           {
             "name": "CapsuleCollider",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Act3_Bomb_Test.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
           {
             "name": "CharacterController",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Act3_Bomb_Test.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },

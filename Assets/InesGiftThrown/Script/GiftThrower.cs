@@ -57,7 +57,9 @@ public class GiftThrower : MonoBehaviour
 
     void Update()
     {
-        if (isGameOver || cachedCamera == null) return; // stop apres la victoire
+            if (isGameOver || cachedCamera == null) return; // stop apres la victoire
+
+            if (currentGift != null) currentGift.transform.rotation = Quaternion.Euler(0f, arCamera.eulerAngles.y, 0f) * giftPrefab.transform.rotation;
 
         if (GetPointerDown(out Vector2 downPos)) // detecte le toucher
         {
@@ -157,8 +159,8 @@ public class GiftThrower : MonoBehaviour
         {
             isGameOver = true;
             if (scoreText != null)
-                scoreText.text = "Victoire !";
-            Debug.Log("[GiftThrower] VICTOIRE !");
+                scoreText.text = "Victoire. Tu as sauvé tes cadeaux de Noël du Grinch !";
+            Debug.Log("[GiftThrower] VICTOIRE,");
         }
     }
 

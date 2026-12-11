@@ -463,10 +463,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: OO
+  m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7b923df42f6309a42b90062a9f7d9cf1, type: 2}
+  m_sharedMaterial: {fileID: -9209390811513801441, guid: 7b923df42f6309a42b90062a9f7d9cf1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -490,15 +490,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 70
+  m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -529,7 +529,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -603.8714, y: 0, z: -417.93973, w: -25.345024}
+  m_margin: {x: -255.67044, y: -256.77774, z: -156.60974, w: -25.345024}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -668,63 +668,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &944735926
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7057879
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7057879
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.04316788
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.04316788
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -7
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
-      propertyPath: m_Name
-      value: LVC_Cours_RA
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4d60fed5a0e448a49835d6683bb34d18, type: 3}
 --- !u!1 &1011953462
 GameObject:
   m_ObjectHideFlags: 0
@@ -1250,9 +1193,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BagAnchor
   bagTargetGroupPrefab: {fileID: 2481373621674418273, guid: 01fe8c15ef1746b49b8e0c68b59c6c9e, type: 3}
   giftThrower: {fileID: 2081021151}
-  minPlaneArea: 0.05
-  minDistance: 0.4
-  maxDistance: 2.5
+  minPlaneArea: 1
+  minDistance: 1.5
+  maxDistance: 3
   autoPlaceWhenInRange: 0
 --- !u!1 &2019692822
 GameObject:
@@ -1423,4 +1366,3 @@ SceneRoots:
   - {fileID: 1798172656}
   - {fileID: 211675660}
   - {fileID: 1817822342}
-  - {fileID: 944735926}

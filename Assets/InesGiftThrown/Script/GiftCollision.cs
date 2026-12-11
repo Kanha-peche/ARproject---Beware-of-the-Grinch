@@ -35,6 +35,7 @@ public class GiftCollision : MonoBehaviour // detecter  quand le cube tombe par 
             hasLanded = true;
             Debug.Log("[GiftCollision] SUCCESS: +1");
             if (manager != null) manager.AddScore(1);
+            if (other.TryGetComponent(out BagFeedback feedback)) feedback.Play(); // animation du sac
             Destroy(gameObject);
         }
     }
