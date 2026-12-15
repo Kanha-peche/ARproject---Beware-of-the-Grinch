@@ -92,13 +92,16 @@ public class Act4GiftTremble : MonoBehaviour
         hasBurst = true;
         currentCharge = 0f;
 
+        SetVisualsVisible(false);
+
         if (burstParticles != null)
-            burstParticles.Play();
+        {
+            burstParticles.gameObject.SetActive(true);
+            burstParticles.Play(true);
+        }
 
         if (burstAudio != null)
             burstAudio.Play();
-
-        SetVisualsVisible(false);
     }
 
     public void ResetGift()
@@ -120,6 +123,9 @@ public class Act4GiftTremble : MonoBehaviour
         }
 
         foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+        {
+            if (r is ParticleSystemRenderer) continue;
             r.enabled = visible;
+        }
     }
 }

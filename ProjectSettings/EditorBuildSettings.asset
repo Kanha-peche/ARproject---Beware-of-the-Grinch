@@ -12,8 +12,20 @@ EditorBuildSettings:
     path: Assets/Stanislas_PointAndShoot/PointAndShoot.unity
     guid: ccc4de7061ecd53438cb99d4ef51c568
   - enabled: 1
+    path: Assets/Scenes/Act1_Shooter.unity
+    guid: 58bd75b1df03b4b4689c6aeab093f77a
+  - enabled: 1
+    path: Assets/Scenes/Act2_Test.unity
+    guid: eacb53f3e2ba7004b9cfd4e86b4e5b61
+  - enabled: 1
     path: Assets/Scenes/Act3_Bomb_Test.unity
     guid: e7c6a3e379944d143b9edc827e17e45d
+  - enabled: 1
+    path: Assets/Scenes/Act4_Sapin.unity
+    guid: 2873ddbe00e8ea7488eb0401dae2a773
+  - enabled: 1
+    path: Assets/Scenes/Act4_Sapin_End.unity
+    guid: b15be33e2b350b4408e647fa5dcaf0c8
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}

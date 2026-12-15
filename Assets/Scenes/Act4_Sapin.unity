@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 168726985}
   - component: {fileID: 168726987}
   - component: {fileID: 168726986}
+  - component: {fileID: 168726988}
   m_Layer: 0
   m_Name: Gift (1)
   m_TagString: Untagged
@@ -194,6 +195,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168726984}
   m_CullTransparentMesh: 1
+--- !u!114 &168726988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168726984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddf361a7ee08ab9419399b63362a1c39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISparklePulse
+  pulseScale: 1
+  minScale: 0.85
+  maxScale: 1.15
+  pulseSpeed: 2.5
+  pulseAlpha: 1
+  minAlpha: 0.45
+  maxAlpha: 1
+  rotateSpeed: 0
+  randomizePhase: 1
 --- !u!1001 &194495533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -342,6 +364,7 @@ Transform:
   m_Children:
   - {fileID: 1550967525}
   - {fileID: 956858741}
+  - {fileID: 662155442}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &214684928
@@ -370,7 +393,7 @@ MonoBehaviour:
   chargeDuration: 2.5
   decaySpeed: 1.5
   ticksSpinSpeed: 50
-  revealDelayAfterFullCharge: 0.4
+  revealDelayAfterFullCharge: 1.4
   vibrateOnUnlock: 1
   debugForceInZone: 0
   onChargeProgressChanged:
@@ -379,7 +402,7 @@ MonoBehaviour:
       - m_Target: {fileID: 956858742}
         m_TargetAssemblyTypeName: Act4GiftTremble, Assembly-CSharp
         m_MethodName: SetChargeIntensity
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1301,6 +1324,8 @@ GameObject:
   - component: {fileID: 614127181}
   - component: {fileID: 614127183}
   - component: {fileID: 614127182}
+  - component: {fileID: 614127184}
+  - component: {fileID: 614127185}
   m_Layer: 0
   m_Name: Tree
   m_TagString: Untagged
@@ -1365,6 +1390,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 614127180}
   m_CullTransparentMesh: 1
+--- !u!114 &614127184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614127180}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddf361a7ee08ab9419399b63362a1c39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISparklePulse
+  pulseScale: 1
+  minScale: 0.85
+  maxScale: 1.15
+  pulseSpeed: 2.5
+  pulseAlpha: 1
+  minAlpha: 0.45
+  maxAlpha: 1
+  rotateSpeed: 0
+  randomizePhase: 1
+--- !u!114 &614127185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614127180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6573abb78ea8594ea429d39fcf56fc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombTickingEffect
+  startInterval: 1
+  minInterval: 0.35
+  rampUpDuration: 60
+  scalePulseAmount: 0.06
+  pulseDuration: 0.18
+  rattleAngle: 2.5
 --- !u!1 &630794542
 GameObject:
   m_ObjectHideFlags: 0
@@ -1376,6 +1440,7 @@ GameObject:
   - component: {fileID: 630794543}
   - component: {fileID: 630794545}
   - component: {fileID: 630794544}
+  - component: {fileID: 630794546}
   m_Layer: 0
   m_Name: Gift (2)
   m_TagString: Untagged
@@ -1440,6 +1505,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 630794542}
   m_CullTransparentMesh: 1
+--- !u!114 &630794546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630794542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddf361a7ee08ab9419399b63362a1c39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISparklePulse
+  pulseScale: 1
+  minScale: 0.85
+  maxScale: 1.15
+  pulseSpeed: 2.5
+  pulseAlpha: 1
+  minAlpha: 0.45
+  maxAlpha: 1
+  rotateSpeed: 0
+  randomizePhase: 1
 --- !u!1 &644270840
 GameObject:
   m_ObjectHideFlags: 0
@@ -1516,6 +1602,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644270840}
   m_CullTransparentMesh: 1
+--- !u!224 &662155442 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+  m_PrefabInstance: {fileID: 1708360142572861693}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &717174408
 GameObject:
   m_ObjectHideFlags: 0
@@ -2184,11 +2275,11 @@ MonoBehaviour:
   gentleIdleBob: 1
   idleBobHeight: 0.015
   idleBobSpeed: 2
-  maxPositionShake: 0.045
+  maxPositionShake: 0.05
   maxRotationShake: 18
   maxScaleMultiplier: 1.18
   intensityCurve: 1.6
-  giftVisuals: {fileID: 956858738}
+  giftVisuals: {fileID: 0}
   burstParticles: {fileID: 194495535}
   burstAudio: {fileID: 0}
 --- !u!1 &970210964
@@ -2538,6 +2629,7 @@ GameObject:
   - component: {fileID: 1070468624}
   - component: {fileID: 1070468626}
   - component: {fileID: 1070468625}
+  - component: {fileID: 1070468627}
   m_Layer: 0
   m_Name: Spark
   m_TagString: Untagged
@@ -2602,6 +2694,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1070468623}
   m_CullTransparentMesh: 1
+--- !u!114 &1070468627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070468623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddf361a7ee08ab9419399b63362a1c39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISparklePulse
+  pulseScale: 1
+  minScale: 0.85
+  maxScale: 1.15
+  pulseSpeed: 2.5
+  pulseAlpha: 1
+  minAlpha: 0.45
+  maxAlpha: 1
+  rotateSpeed: 0
+  randomizePhase: 1
 --- !u!1 &1132170448
 GameObject:
   m_ObjectHideFlags: 0
@@ -3186,6 +3299,7 @@ GameObject:
   - component: {fileID: 1550967529}
   - component: {fileID: 1550967528}
   - component: {fileID: 1550967527}
+  - component: {fileID: 1550967530}
   m_Layer: 0
   m_Name: Act4_Panel
   m_TagString: Untagged
@@ -3278,6 +3392,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1550967530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550967524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a224390836a7a946b956c8b4f00e29e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Act4ZoneDetector
 --- !u!1 &1593058629
 GameObject:
   m_ObjectHideFlags: 0
@@ -3365,6 +3491,7 @@ GameObject:
   - component: {fileID: 1599049529}
   - component: {fileID: 1599049531}
   - component: {fileID: 1599049530}
+  - component: {fileID: 1599049532}
   m_Layer: 0
   m_Name: Spark
   m_TagString: Untagged
@@ -3429,6 +3556,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1599049528}
   m_CullTransparentMesh: 1
+--- !u!114 &1599049532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599049528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddf361a7ee08ab9419399b63362a1c39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISparklePulse
+  pulseScale: 1
+  minScale: 0.85
+  maxScale: 1.15
+  pulseSpeed: 2.5
+  pulseAlpha: 1
+  minAlpha: 0.45
+  maxAlpha: 1
+  rotateSpeed: 0
+  randomizePhase: 1
 --- !u!1 &1619286294
 GameObject:
   m_ObjectHideFlags: 0
@@ -3577,6 +3725,7 @@ GameObject:
   - component: {fileID: 1644757321}
   - component: {fileID: 1644757323}
   - component: {fileID: 1644757322}
+  - component: {fileID: 1644757324}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -3641,6 +3790,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1644757320}
   m_CullTransparentMesh: 1
+--- !u!114 &1644757324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644757320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6573abb78ea8594ea429d39fcf56fc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombTickingEffect
+  startInterval: 1
+  minInterval: 0.35
+  rampUpDuration: 60
+  scalePulseAmount: 0.06
+  pulseDuration: 0.18
+  rattleAngle: 2.5
 --- !u!1 &1658363941
 GameObject:
   m_ObjectHideFlags: 0
@@ -3861,7 +4028,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1741921887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3990,11 +4157,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1008420296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -0.00003799156, y: -87.777756}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000017166138, y: 0}
   m_SizeDelta: {x: 300, y: 300}
-  m_Pivot: {x: 0.5, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1849776077
 GameObject:
   m_ObjectHideFlags: 0
@@ -4222,6 +4389,7 @@ GameObject:
   - component: {fileID: 1876958522}
   - component: {fileID: 1876958524}
   - component: {fileID: 1876958523}
+  - component: {fileID: 1876958525}
   m_Layer: 0
   m_Name: Gift
   m_TagString: Untagged
@@ -4286,6 +4454,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1876958521}
   m_CullTransparentMesh: 1
+--- !u!114 &1876958525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876958521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddf361a7ee08ab9419399b63362a1c39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISparklePulse
+  pulseScale: 1
+  minScale: 0.85
+  maxScale: 1.15
+  pulseSpeed: 2.5
+  pulseAlpha: 1
+  minAlpha: 0.45
+  maxAlpha: 1
+  rotateSpeed: 0
+  randomizePhase: 1
 --- !u!1 &1942391028
 GameObject:
   m_ObjectHideFlags: 0
@@ -4481,7 +4670,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Retiens bien la lettre <color=#FFE066><b>\xAB I \xBB</b></color> pour
-    la fin de la chasse ! Rends-toi au ... Point de d\xE9part du groupe 4"
+    la fin de la chasse ! Rends-toi \xE0 la mezzanine.                                        
+    Point de d\xE9part du groupe 4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b923df42f6309a42b90062a9f7d9cf1, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: bbada5fb667edf948a9b111108356a44, type: 2}
@@ -5205,7 +5395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2112433243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5306,6 +5496,103 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 114}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &1708360142572861693
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 214684927}
+    m_Modifications:
+    - target: {fileID: 3705111519975968021, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_Name
+      value: Staff_Keyboard
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389764915555626718, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3378c6c3305ebcc49b07a9e1ad443978, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

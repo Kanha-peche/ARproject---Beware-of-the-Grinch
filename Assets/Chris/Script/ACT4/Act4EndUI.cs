@@ -79,6 +79,12 @@ public class Act4EndUI : MonoBehaviour
         lastDebugForceInZone = debugForceInZone;
         ResetAct4();
 
+        if (UniversalCodeKeypad.ConsumePendingSkipToFinalKey())
+        {
+            ShowKeyReveal();
+            return;
+        }
+
         if (debugForceInZone)
             SetInInteractionZone(true);
     }
