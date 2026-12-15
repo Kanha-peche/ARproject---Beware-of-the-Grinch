@@ -39,6 +39,10 @@ public class GiftTossUI : MonoBehaviour
     [Tooltip("If enabled, clicking JOUER or RÉESSAYER switches straight to HUD_Gameplay automatically.")]
     public bool autoShowHudOnPlayOrRetry = true;
 
+    [Header("Demarrage")]
+    [Tooltip("Decoche : aucun menu au demarrage, le tutoriel est affiche par BagAnchor quand le sac est place.")]
+    public bool showTutorialOnStart = true;
+
     [Header("Optional Built-In Timer")]
     public bool runInternalTimer = true;
     private bool internalTimerRunning;
@@ -55,6 +59,7 @@ public class GiftTossUI : MonoBehaviour
     public event Action RetryRequested;
     public event Action ContinueRequested;
     public event Action CloseRequested;
+    public event Action TimeUp; // le chrono interne arrive a zero
 
     private Vector2 plusOneStartPos;
     private Coroutine plusOneCoroutine;
@@ -70,7 +75,7 @@ public class GiftTossUI : MonoBehaviour
 
     void Start()
     {
-        ShowTutorial();
+        if (showTutorialOnStart) ShowTutorial(); else HideAllPanels();
         ResetHUD(defaultTargetGifts, defaultDurationSeconds);
     }
 
@@ -84,6 +89,7 @@ public class GiftTossUI : MonoBehaviour
             internalTimeRemaining = 0f;
             internalTimerRunning = false;
             SetTimer(0f);
+            TimeUp?.Invoke();
             ShowGameOver();
             return;
         }

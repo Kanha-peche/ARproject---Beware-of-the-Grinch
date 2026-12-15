@@ -13,7 +13,8 @@ public class GiftThrower : MonoBehaviour
     [Header("References")]
     public Transform arCamera;// CLA camera
     public GameObject giftPrefab;//  Gift Prefab 
-    public TMP_Text scoreText;// score
+    public TMP_Text scoreText;// score (ancien canvas, peut rester vide)
+    public GiftTossUI ui;     // menus : tutoriel, HUD, victoire, game over
 
     [Header("Spawn Settings")]
     public float spawnDistance = 0.7f;// distance de la camera du cube
@@ -35,8 +36,26 @@ public class GiftThrower : MonoBehaviour
     [Header("Toucher le sac")]
     public float tapCooldown = 0.5f; // delai minimum entre deux points obtenus en touchant le sac
     private float lastTapTime = -10f;
+    private bool gameActive = false; // vrai seulement pendant la partie
 
     private bool isGameOver = false; // Verrou pour arrêter le jeu à la victoire
+
+    void OnEnable()
+    {
+        if (ui == null) return;
+        ui.defaultTargetGifts = targetScore;
+        ui.PlayRequested += StartGame;   // bouton JOUER
+        ui.RetryRequested += StartGame;  // bouton REESSAYER
+        ui.TimeUp += EndGame;            // chrono a zero
+    }
+
+    void OnDisable()
+    {
+        if (ui == null) return;
+        ui.PlayRequested -= StartGame;
+        ui.RetryRequested -= StartGame;
+        ui.TimeUp -= EndGame;
+    }
 
     void Start()
     {
@@ -61,12 +80,14 @@ public class GiftThrower : MonoBehaviour
 
     void Update()
     {
-        if (isGameOver || cachedCamera == null) return; // stop apres la victoire
+        if (!gameActive || isGameOver || cachedCamera == null) return; // pas de partie en cours
 
         if (currentGift != null) currentGift.transform.rotation = Quaternion.Euler(0f, arCamera.eulerAngles.y, 0f) * giftPrefab.transform.rotation;
 
         if (GetPointerDown(out Vector2 downPos)) // detecte le toucher
         {
+            if (UITouch.IsOverButton(downPos)) return; // appui sur un bouton du menu
+
             bool grabbed = false;
 
             if (currentGift != null)
@@ -128,7 +149,8 @@ public class GiftThrower : MonoBehaviour
 
     public void SpawnGift()
     {
-        if (isGameOver) return;//annuler apparition du cube 
+        if (isGameOver) return;//annuler apparition du cube
+        gameActive = true;
         if (giftPrefab == null || arCamera == null) //  vérifier que le Prefab et la caméra sont assignés
         {
             Debug.LogError("[GiftThrower] ERROR: Gift Prefab or Camera is missing!");
@@ -173,20 +195,68 @@ public class GiftThrower : MonoBehaviour
             Debug.Log("[GiftThrower] 4. Cube thrown! Force: " + throwDirection);
         }
 
+        if (ui != null) ui.SetSwipeHintVisible(false);
         currentGift = null; // vide la variable pour eviter de rattraper le cube en pleine lancé 
         Invoke(nameof(SpawnGift), respawnDelay); //delay de respawn
     }
 
+    // appelee par le menu : JOUER / REESSAYER
+    public void StartGame()
+    {
+        CancelInvoke(nameof(SpawnGift));
+        if (currentGift != null) Destroy(currentGift);
+        currentGift = null;
+        isHoldingGift = false;
+
+        score = 0;
+        isGameOver = false;
+        gameActive = true;
+
+        if (ui != null)
+        {
+            ui.defaultTargetGifts = targetScore;
+            ui.SetScore(0, targetScore);
+            ui.SetGaugeFill(0f);
+            ui.SetSwipeHintVisible(true);
+        }
+        UpdateScoreUI();
+
+        Debug.Log("[GiftThrower] Partie lancee");
+        SpawnGift();
+    }
+
+    // fin de partie : victoire ou temps ecoule
+    public void EndGame()
+    {
+        isGameOver = true;
+        gameActive = false;
+        isHoldingGift = false;
+        CancelInvoke(nameof(SpawnGift));
+        if (currentGift != null) Destroy(currentGift);
+        currentGift = null;
+    }
+
     public void AddScore(int points) // point de score
     {
+        if (!gameActive || isGameOver) return;
+
         score += points;
         UpdateScoreUI();
+
+        if (ui != null)
+        {
+            ui.SetScore(score, targetScore);
+            ui.SetGaugeFill((float)score / targetScore);
+            ui.PlayPlusOnePopup();
+        }
+
         Debug.Log("[GiftThrower] 5. +1 POINT! Total Score: " + score);
+
         if (score >= targetScore)
         {
-            isGameOver = true;
-            if (scoreText != null)
-                scoreText.text = "Victoire !";
+            EndGame();
+            if (scoreText != null) scoreText.text = "Victoire !";
+            if (ui != null) ui.ShowVictory();
             Debug.Log("[GiftThrower] VICTOIRE !");
         }
     }

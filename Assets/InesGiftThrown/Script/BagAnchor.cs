@@ -9,6 +9,7 @@ public class BagAnchor : MonoBehaviour // le nom doit etre identique au nom du f
     [Header("Références")]
     public GameObject bagTargetGroupPrefab;
     public GiftThrower giftThrower;
+    public GiftTossUI ui; // menus de activite 2
 
     [Header("Zone autorisée")]
     public float minPlaneArea = 0.05f;
@@ -52,6 +53,7 @@ public class BagAnchor : MonoBehaviour // le nom doit etre identique au nom du f
         {
             if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
             screenPoint = Pointer.current.position.ReadValue();
+            if (UITouch.IsOverButton(screenPoint)) return; // appui sur un bouton
             Debug.Log("[BagAnchor] Appui détecté " + screenPoint);
         }
 
@@ -116,7 +118,11 @@ public class BagAnchor : MonoBehaviour // le nom doit etre identique au nom du f
             }
         }
 
-        if (giftThrower != null)
+        if (ui != null)
+        {
+            ui.ShowTutorial(); // la partie demarre quand le joueur clique sur JOUER
+        }
+        else if (giftThrower != null)
         {
             giftThrower.Invoke(nameof(GiftThrower.SpawnGift), 0.1f);
         }

@@ -238,7 +238,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 83181
+// Method Definition Index: 83226
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MouseLook_Start_mDD0249CB68540C2E5920B87041FB8DB41BEA4262 (MouseLook_t9BD81DEEDE6704673A3EAFF3F86595672FAEB678* __this, const RuntimeMethod* method) 
 {
 	{
@@ -248,7 +248,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MouseLook_Start_mDD0249CB68540C2E5920B87
 		return;
 	}
 }
-// Method Definition Index: 83182
+// Method Definition Index: 83227
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MouseLook_Update_mDE4208BEFE5A3C3D4C905D0DCDD9221F5E838337 (MouseLook_t9BD81DEEDE6704673A3EAFF3F86595672FAEB678* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -301,7 +301,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MouseLook_Update_mDE4208BEFE5A3C3D4C905D
 		return;
 	}
 }
-// Method Definition Index: 83183
+// Method Definition Index: 83228
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MouseLook__ctor_m6D61E6F671D98AFAFAD286704A2749AAAF04224F (MouseLook_t9BD81DEEDE6704673A3EAFF3F86595672FAEB678* __this, const RuntimeMethod* method) 
 {
 	{
@@ -319,7 +319,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MouseLook__ctor_m6D61E6F671D98AFAFAD2867
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 83184
+// Method Definition Index: 83229
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerMovement_Update_mE2E8AE350A6B01A9C8278D454A364ECEF4B56D3E (PlayerMovement_t2D4A6922CCE0272E201E64D6AB1AA663587F5F42* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -497,7 +497,7 @@ IL_0130:
 		return;
 	}
 }
-// Method Definition Index: 83185
+// Method Definition Index: 83230
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerMovement__ctor_m896ECCBDE86DF50E81B271FB61A9450EDC62BD57 (PlayerMovement_t2D4A6922CCE0272E201E64D6AB1AA663587F5F42* __this, const RuntimeMethod* method) 
 {
 	{
