@@ -112,3 +112,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Cle API ARCore Extensions (secret, ne pas commiter)
+/ProjectSettings/ARCoreExtensionsProjectSettings.json
+*.keystore
+*.jks
