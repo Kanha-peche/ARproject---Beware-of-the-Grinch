@@ -3404,6 +3404,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a224390836a7a946b956c8b4f00e29e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Act4ZoneDetector
+  act4UI: {fileID: 214684928}
+  targetGift: {fileID: 956858741}
+  arCamera: {fileID: 0}
+  enterDistance: 2
+  exitDistanceBuffer: 0.3
+  requireAimingAtGift: 1
+  enterAimAngle: 22
+  exitAimAngleBuffer: 6
 --- !u!1 &1593058629
 GameObject:
   m_ObjectHideFlags: 0
