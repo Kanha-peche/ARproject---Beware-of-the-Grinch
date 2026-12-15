@@ -96,6 +96,7 @@ extern void GiftCollision1_OnCollisionEnter_mA4730C8CC05AED46D75F1C55D6144625A93
 extern void GiftCollision1__ctor_m97759868395324AFC09C4DE25F9B16708998F9E3 (void);
 extern void GiftThrower_Start_m3805EBCECA57244E196F4981AEDAA93F74A97D0D (void);
 extern void GiftThrower_Update_m38C93503144459CFDFA8291DC3B3504F9CFCCF17 (void);
+extern void GiftThrower_TryTapBag_mC3D365E5607370EE2BC31886EEC250D31956C00A (void);
 extern void GiftThrower_SpawnGift_m279000A3805FFBF61C36851654F0DF04F07A11C6 (void);
 extern void GiftThrower_ThrowGift_m9F32E5E339DE660599145D0881AB32E4C59B8621 (void);
 extern void GiftThrower_AddScore_mB384C77492F70E3015EC175BDB4DDCD816EBD61B (void);
@@ -193,7 +194,7 @@ extern void U3CWaitUntilNextCardU3Ed__36_MoveNext_mEB6BA70FAED1CFCFF4A723EA3EAB8
 extern void U3CWaitUntilNextCardU3Ed__36_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mDB2315FB1F67F06B37604285AD8F003E282D1607 (void);
 extern void U3CWaitUntilNextCardU3Ed__36_System_Collections_IEnumerator_Reset_m5E5CC9DFDC8C17DB423A7C7ECBCD4342A7754633 (void);
 extern void U3CWaitUntilNextCardU3Ed__36_System_Collections_IEnumerator_get_Current_mE7D77BA338B271D9E95117683B19436CFFF37229 (void);
-static Il2CppMethodPointer s_methodPointers[186] = 
+static Il2CppMethodPointer s_methodPointers[187] = 
 {
 	BombController_Start_mC2499FEC966C43684708FF71672FBE12E7ACC6B0,
 	BombController_Update_mBDF09F47FCE61A23E9CE8F44B960B83D15D6FE47,
@@ -284,6 +285,7 @@ static Il2CppMethodPointer s_methodPointers[186] =
 	GiftCollision1__ctor_m97759868395324AFC09C4DE25F9B16708998F9E3,
 	GiftThrower_Start_m3805EBCECA57244E196F4981AEDAA93F74A97D0D,
 	GiftThrower_Update_m38C93503144459CFDFA8291DC3B3504F9CFCCF17,
+	GiftThrower_TryTapBag_mC3D365E5607370EE2BC31886EEC250D31956C00A,
 	GiftThrower_SpawnGift_m279000A3805FFBF61C36851654F0DF04F07A11C6,
 	GiftThrower_ThrowGift_m9F32E5E339DE660599145D0881AB32E4C59B8621,
 	GiftThrower_AddScore_mB384C77492F70E3015EC175BDB4DDCD816EBD61B,
@@ -385,9 +387,9 @@ static Il2CppMethodPointer s_methodPointers[186] =
 extern void Goal__ctor_m4452076EE88E564D97BBDD12E7011CAF34E275A3_AdjustorThunk (void);
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[1] = 
 {
-	{ 0x0600009F, Goal__ctor_m4452076EE88E564D97BBDD12E7011CAF34E275A3_AdjustorThunk },
+	{ 0x060000A0, Goal__ctor_m4452076EE88E564D97BBDD12E7011CAF34E275A3_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[186] = 
+static const int32_t s_InvokerIndices[187] = 
 {
 	16310,
 	16310,
@@ -478,6 +480,7 @@ static const int32_t s_InvokerIndices[186] =
 	16310,
 	16310,
 	16310,
+	12551,
 	16310,
 	12551,
 	12292,
@@ -580,7 +583,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	186,
+	187,
 	s_methodPointers,
 	1,
 	s_adjustorThunks,

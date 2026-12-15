@@ -47715,6 +47715,8 @@ struct GiftThrower_t7591503655CA5C614EA17F1AAFEAA9C1D3EC0EAA  : public MonoBehav
 	bool ___isHoldingGift;
 	int32_t ___score;
 	int32_t ___targetScore;
+	float ___tapCooldown;
+	float ___lastTapTime;
 	bool ___isGameOver;
 };
 struct GoalManager_t79F05CF5003C55BC8DB9870829DD84CBA9A7B421  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71

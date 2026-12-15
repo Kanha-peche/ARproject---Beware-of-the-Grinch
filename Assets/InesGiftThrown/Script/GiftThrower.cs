@@ -32,6 +32,10 @@ public class GiftThrower : MonoBehaviour
     private bool isHoldingGift = false;//confirme si le joueur tient le cube
     private int score = 0; // score
     public int targetScore = 5;      // Le nombre X de cadeaux à mettre 
+    [Header("Toucher le sac")]
+    public float tapCooldown = 0.5f; // delai minimum entre deux points obtenus en touchant le sac
+    private float lastTapTime = -10f;
+
     private bool isGameOver = false; // Verrou pour arrêter le jeu à la victoire
 
     void Start()
@@ -57,29 +61,31 @@ public class GiftThrower : MonoBehaviour
 
     void Update()
     {
-            if (isGameOver || cachedCamera == null) return; // stop apres la victoire
+        if (isGameOver || cachedCamera == null) return; // stop apres la victoire
 
-            if (currentGift != null) currentGift.transform.rotation = Quaternion.Euler(0f, arCamera.eulerAngles.y, 0f) * giftPrefab.transform.rotation;
+        if (currentGift != null) currentGift.transform.rotation = Quaternion.Euler(0f, arCamera.eulerAngles.y, 0f) * giftPrefab.transform.rotation;
 
         if (GetPointerDown(out Vector2 downPos)) // detecte le toucher
         {
-            if (currentGift == null)
+            bool grabbed = false;
+
+            if (currentGift != null)
             {
-                Debug.Log("[GiftThrower] Appui, mais aucun cube");
-                return;
+                // position du cadeau sur l'ecran (sans utiliser les colliders)
+                Vector3 giftScreen = cachedCamera.WorldToScreenPoint(currentGift.transform.position);
+                float distance = Vector2.Distance(downPos, giftScreen);
+                Debug.Log("[GiftThrower] Appui a " + distance.ToString("F0") + " px du cadeau");
+
+                if (giftScreen.z > 0 && distance < Screen.height * 0.15f) // assez pres du cadeau
+                {
+                    startTouchPos = downPos;
+                    isHoldingGift = true;
+                    grabbed = true;
+                    Debug.Log("[GiftThrower] Cube grabbed! Drag upward and release to throw.");
+                }
             }
 
-            // position du cube sur l'ecran (sans utiliser les colliders)
-            Vector3 giftScreen = cachedCamera.WorldToScreenPoint(currentGift.transform.position);
-            float distance = Vector2.Distance(downPos, giftScreen);
-            Debug.Log("[GiftThrower] Appui a " + distance.ToString("F0") + " px du cube");
-
-            if (giftScreen.z > 0 && distance < Screen.height * 0.15f) // assez pres du cube
-            {
-                startTouchPos = downPos;
-                isHoldingGift = true;
-                Debug.Log("[GiftThrower] Cube grabbed! Drag upward and release to throw.");
-            }
+            if (!grabbed) TryTapBag(downPos); // sinon, on regarde si le joueur touche le sac
         }
 
         if (isHoldingGift && GetPointerUp(out Vector2 upPos))//active si il tient bien le cube et lle lance
@@ -96,6 +102,27 @@ public class GiftThrower : MonoBehaviour
             }
 
             isHoldingGift = false; //on remet en false apres lancer pour repartir sur une boucle
+        }
+    }
+
+    private void TryTapBag(Vector2 screenPos)
+    {
+        if (Time.time - lastTapTime < tapCooldown) return;
+
+        Ray ray = cachedCamera.ScreenPointToRay(screenPos);
+        foreach (RaycastHit hit in Physics.RaycastAll(ray, 10f))
+        {
+            if (hit.collider.CompareTag("Ground")) continue; // le sol invisible ne compte pas
+
+            BagFeedback bag = hit.collider.transform.root.GetComponentInChildren<BagFeedback>();
+            if (bag != null)
+            {
+                lastTapTime = Time.time;
+                Debug.Log("[GiftThrower] Sac touche : +1");
+                AddScore(1);
+                bag.Play();
+                return;
+            }
         }
     }
 
@@ -159,8 +186,8 @@ public class GiftThrower : MonoBehaviour
         {
             isGameOver = true;
             if (scoreText != null)
-                scoreText.text = "Victoire. Tu as sauvé tes cadeaux de Noël du Grinch !";
-            Debug.Log("[GiftThrower] VICTOIRE,");
+                scoreText.text = "Victoire !";
+            Debug.Log("[GiftThrower] VICTOIRE !");
         }
     }
 
