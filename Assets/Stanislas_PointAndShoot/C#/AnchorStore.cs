@@ -5,7 +5,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
 
-/// <summary>Une ancre Cloud enregistrée par la phase Calage.</summary>
+/// <summary>Une ancre Cloud enregistrée par la phase Calage (et complétée par le Recaler dans Unity).</summary>
 [Serializable]
 public class AnchorRecord
 {
@@ -13,42 +13,57 @@ public class AnchorRecord
     public string cloudAnchorId;
     public string hostedAtUtc;
     public int ttlDays;
+
+    [Header("Posée au Calage (repère de la session AR du téléphone)")]
+    // Identifie la session AR du Calage : deux ancres de sessions différentes n'ont pas de repère commun
+    // et ne peuvent pas être recalées ensemble dans Unity.
+    public string calageSessionId;
+    public Vector3 position;
+    public Quaternion rotation = Quaternion.identity;
+
+    [Header("Écrit par le Recaler (Unity) : pose du spawn dans le repère local de l'ancre")]
+    public bool hasOffset;
+    public Vector3 offsetPosition;
+    public Quaternion offsetRotation = Quaternion.identity;
 }
 
-/// <summary>Contenu du fichier cloud_anchors.json.</summary>
+/// <summary>Contenu du fichier ancres.json.</summary>
 [Serializable]
 public class AnchorFile
 {
     public string savedAtUtc;
+    /// <summary>Vrai une fois le Recaler fait dans Unity (les décalages des spawns sont renseignés).</summary>
+    public bool recaled;
     public List<AnchorRecord> anchors = new List<AnchorRecord>();
 }
 
 /// <summary>
-/// Lecture / écriture du JSON des Cloud Anchor IDs.
+/// Lecture / écriture de ancres.json.
 ///
-/// - Écriture : persistentDataPath (téléphone). Dans l'éditeur, copie aussi dans
-///   Assets/StreamingAssets pour pouvoir le commiter et le partager entre téléphones.
-/// - Lecture : le plus récent (savedAtUtc) entre persistentDataPath et StreamingAssets.
+/// - Calage (téléphone) : écrit dans persistentDataPath/_json/. À récupérer sur le PC (adb pull, ou le bouton
+///   « Importer depuis le téléphone » de AnchorRecalibration dans Unity).
+/// - Unity : le Recaler écrit le fichier complété dans Assets/StreamingAssets, qui part dans le build.
+/// - Jeu : lit le plus récent (savedAtUtc) entre persistentDataPath et StreamingAssets.
 /// </summary>
 public static class AnchorStore
 {
-    public const string FileName = "cloud_anchors.json";
+    public const string FileName = "ancres.json";
+    /// <summary>Dossier du fichier sur le téléphone : &lt;persistentDataPath&gt;/_json/ancres.json.</summary>
+    public const string FolderName = "_json";
 
-    public static string PersistentPath => Path.Combine(Application.persistentDataPath, FileName);
+    public static string PersistentFolder => Path.Combine(Application.persistentDataPath, FolderName);
+    public static string PersistentPath => Path.Combine(PersistentFolder, FileName);
     public static string StreamingPath => Path.Combine(Application.streamingAssetsPath, FileName);
 
+    public static string ToJson(AnchorFile file) => JsonUtility.ToJson(file, true);
+
+    /// <summary>Écriture sur le téléphone (fin de chaque ancre validée au Calage).</summary>
     public static void Save(AnchorFile file)
     {
         file.savedAtUtc = DateTime.UtcNow.ToString("o");
-        string json = JsonUtility.ToJson(file, true);
-        File.WriteAllText(PersistentPath, json);
-
-#if UNITY_EDITOR
-        Directory.CreateDirectory(Application.streamingAssetsPath);
-        File.WriteAllText(StreamingPath, json);
-        UnityEditor.AssetDatabase.Refresh();
-#endif
-        Debug.Log("[AnchorStore] JSON enregistré : " + PersistentPath);
+        Directory.CreateDirectory(PersistentFolder);
+        File.WriteAllText(PersistentPath, ToJson(file));
+        Debug.Log("[AnchorStore] ancres.json enregistré : " + PersistentPath);
     }
 
     /// <summary>Charge le fichier le plus récent. Le callback reçoit null s'il n'y en a aucun.</summary>
@@ -77,14 +92,7 @@ public static class AnchorStore
         done(Newest(persistent, streaming));
     }
 
-    static AnchorFile Newest(AnchorFile a, AnchorFile b)
-    {
-        if (a == null) return b;
-        if (b == null) return a;
-        return string.CompareOrdinal(a.savedAtUtc, b.savedAtUtc) >= 0 ? a : b;
-    }
-
-    static AnchorFile Parse(string json)
+    public static AnchorFile Parse(string json)
     {
         try
         {
@@ -96,5 +104,12 @@ public static class AnchorStore
             Debug.LogWarning("[AnchorStore] JSON illisible : " + e.Message);
             return null;
         }
+    }
+
+    static AnchorFile Newest(AnchorFile a, AnchorFile b)
+    {
+        if (a == null) return b;
+        if (b == null) return a;
+        return string.CompareOrdinal(a.savedAtUtc, b.savedAtUtc) >= 0 ? a : b;
     }
 }

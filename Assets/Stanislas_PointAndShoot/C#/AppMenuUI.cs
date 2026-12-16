@@ -3,8 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Menu vertical Calage / Recalage / Jeu + message d'état.
-/// Le bouton Jeu n'est cliquable (dégrisé) que lorsque les ancres sont récupérées et validées.
+/// Menu vertical Calage (développeur) / Jeu + message d'état.
+/// Le bouton Jeu n'est cliquable (dégrisé) que si un ancres.json avec des ancres existe ; le recalage
+/// des ancres se fait ensuite automatiquement pendant le Jeu.
 /// </summary>
 public class AppMenuUI : MonoBehaviour
 {
@@ -12,7 +13,6 @@ public class AppMenuUI : MonoBehaviour
 
     [Header("Boutons")]
     [SerializeField] Button calageButton;
-    [SerializeField] Button recalageButton;
     [SerializeField] Button jeuButton;
 
     [Header("Outils du Calage (visibles seulement pendant le Calage)")]
@@ -20,10 +20,6 @@ public class AppMenuUI : MonoBehaviour
     [SerializeField] Button validateAnchorButton;
     [SerializeField] Button undoButton;
     [SerializeField] Button restartButton;
-
-    [Header("Outils du Recalage (visibles seulement pendant le Recalage)")]
-    [SerializeField] GameObject recalageTools;
-    [SerializeField] Button validatePlacementButton;
 
     [Header("Debug")]
     [SerializeField] PlaneDebugView planeDebug;
@@ -54,12 +50,10 @@ public class AppMenuUI : MonoBehaviour
             return;
 
         calageButton.onClick.AddListener(gameManager.StartCalage);
-        recalageButton.onClick.AddListener(gameManager.StartRecalage);
         jeuButton.onClick.AddListener(gameManager.StartGame);
         if (validateAnchorButton != null) validateAnchorButton.onClick.AddListener(gameManager.ValidateAnchor);
         if (undoButton != null) undoButton.onClick.AddListener(gameManager.UndoLastAnchor);
         if (restartButton != null) restartButton.onClick.AddListener(gameManager.StartCalage);
-        if (validatePlacementButton != null) validatePlacementButton.onClick.AddListener(gameManager.ValidatePlacement);
 
         gameManager.PhaseChanged += OnPhaseChanged;
         gameManager.StatusChanged += OnStatusChanged;
@@ -80,12 +74,10 @@ public class AppMenuUI : MonoBehaviour
             return;
 
         calageButton.onClick.RemoveListener(gameManager.StartCalage);
-        recalageButton.onClick.RemoveListener(gameManager.StartRecalage);
         jeuButton.onClick.RemoveListener(gameManager.StartGame);
         if (validateAnchorButton != null) validateAnchorButton.onClick.RemoveListener(gameManager.ValidateAnchor);
         if (undoButton != null) undoButton.onClick.RemoveListener(gameManager.UndoLastAnchor);
         if (restartButton != null) restartButton.onClick.RemoveListener(gameManager.StartCalage);
-        if (validatePlacementButton != null) validatePlacementButton.onClick.RemoveListener(gameManager.ValidatePlacement);
 
         gameManager.PhaseChanged -= OnPhaseChanged;
         gameManager.StatusChanged -= OnStatusChanged;
@@ -102,8 +94,6 @@ public class AppMenuUI : MonoBehaviour
             validateAnchorButton.interactable = gameManager.CanValidateAnchor;
         if (undoButton != null)
             undoButton.interactable = gameManager.CanUndoCalage;
-        if (validatePlacementButton != null)
-            validatePlacementButton.interactable = gameManager.CanValidatePlacement;
     }
 
     void OnPlaneDebugChanged(bool visible)
@@ -121,14 +111,13 @@ public class AppMenuUI : MonoBehaviour
     void Refresh()
     {
         statusText.text = gameManager.Status;
+        // Build limité au Calage : le bouton Jeu est masqué.
+        jeuButton.gameObject.SetActive(!gameManager.CalageOnlyBuild);
         jeuButton.interactable = gameManager.GameReady;
         if (calageTools != null)
             calageTools.SetActive(gameManager.Phase == AppPhase.Calage);
-        if (recalageTools != null)
-            recalageTools.SetActive(gameManager.Phase == AppPhase.Recalage);
 
         Tint(calageButton, gameManager.Phase == AppPhase.Calage);
-        Tint(recalageButton, gameManager.Phase == AppPhase.Recalage);
         Tint(jeuButton, gameManager.Phase == AppPhase.Jeu);
     }
 

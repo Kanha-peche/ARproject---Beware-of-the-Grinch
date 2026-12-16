@@ -9,18 +9,19 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-public enum AppPhase { Menu, Calage, Recalage, Jeu }
+public enum AppPhase { Menu, Calage, Jeu }
 
 /// <summary>
-/// Chef d'orchestre des 3 phases, qui se font séparément :
+/// Chef d'orchestre. Le joueur ne pose jamais d'ancre : elles sont préparées à l'avance.
 ///
-///  1. Calage   : pour chaque activité, l'utilisateur touche l'écran sur un plan détecté (aperçu),
-///                puis appuie sur « Valider l'ancre ». L'ancre est alors hébergée chez Google
-///                (Cloud Anchor) et son ID est ajouté tout de suite à cloud_anchors.json.
-///  2. Recalage : le JSON est relu, les ancres sont résolues depuis le cloud et une sphère s'affiche
-///                sur chacune. L'utilisateur vérifie, puis appuie sur « Valider les ancres ».
-///  3. Jeu      : accessible seulement une fois les ancres récupérées ET le placement validé ;
-///                les spawns (empty GameObjects) sont alors activés sur leurs ancres.
+///  1. Calage (développeur, sur le téléphone) : pour chaque activité, on touche l'écran sur un plan
+///     détecté, puis « Valider l'ancre ». L'ancre est hébergée chez Google (Cloud Anchor) et son ID,
+///     avec sa pose, est ajouté tout de suite à ancres.json (sur le téléphone).
+///  2. Recaler (développeur, dans Unity, composant AnchorRecalibration) : on importe ancres.json, on
+///     recale les ancres sur les spawns de la scène, puis on enregistre le résultat dans
+///     Assets/StreamingAssets/ancres.json (il part dans le build).
+///  3. Jeu (joueur) : le recalage est automatique. Toutes les ancres sont recherchées en même temps ;
+///     dès qu'une est reconnue, le spawn de son activité est placé dessus et activé.
 ///
 /// Pré-requis scène : XR Origin + ARSession + ARAnchorManager + ARRaycastManager + ARPlaneManager
 /// + ARCoreExtensions (config avec Cloud Anchor Mode = Enabled).
@@ -33,17 +34,19 @@ public class GameManager : MonoBehaviour
         [Tooltip("Nom de l'activité. Sert aussi de clé dans le JSON : ne pas renommer après un Calage.")]
         public string label;
 
-        [Tooltip("Cloud Anchor ID. Rempli automatiquement depuis cloud_anchors.json.")]
+        [Tooltip("Cloud Anchor ID. Rempli automatiquement depuis ancres.json.")]
         public string cloudAnchorId;
 
-        [Tooltip("Empty GameObject servant de spawn à l'activité. Inactif tant qu'on n'est pas en phase Jeu.")]
+        [Tooltip("Empty GameObject servant de spawn à l'activité (la cible du Recaler). " +
+                 "Inactif tant que son ancre n'est pas reconnue en phase Jeu.")]
         public Transform spawnPoint;
 
-        [Tooltip("Décalage local par rapport à l'ancre (le spawn et la sphère le respectent).")]
+        [Tooltip("Décalage de secours par rapport à l'ancre, utilisé seulement si ancres.json n'a pas été " +
+                 "recalé dans Unity (sinon c'est le décalage calculé par le Recaler qui s'applique).")]
         public Vector3 localPositionOffset;
         public Vector3 localEulerOffset;
 
-        [Tooltip("Appelé quand l'ancre est résolue (phase Recalage).")]
+        [Tooltip("Appelé quand l'ancre est reconnue : charge l'activité sur ce spawn.")]
         public UnityEvent<Transform> onResolved;
 
         [NonSerialized] public ARAnchor localAnchor;
@@ -55,6 +58,9 @@ public class GameManager : MonoBehaviour
         [NonSerialized] public Quaternion originalLocalRot;
         [NonSerialized] public bool parentSaved;
         [NonSerialized] public bool resolved;
+        [NonSerialized] public bool hasRecaledOffset;
+        [NonSerialized] public Vector3 recaledPosition;
+        [NonSerialized] public Quaternion recaledRotation = Quaternion.identity;
     }
 
     [Header("Références AR (auto-détectées si vides)")]
@@ -77,7 +83,12 @@ public class GameManager : MonoBehaviour
     [Tooltip("Qualité minimale de la zone filmée avant d'accepter d'héberger une ancre.")]
     [SerializeField] FeatureMapQuality minQuality = FeatureMapQuality.Sufficient;
 
-    [Header("Recalage (résolution)")]
+    [Header("Version du build")]
+    [Tooltip("Build limité au Calage : placer les ancres, les héberger (Cloud Anchors) et enregistrer leurs coordonnées " +
+             "dans _json/ancres.json. Le Jeu (et sa recherche automatique des ancres) est désactivé et son bouton masqué.")]
+    [SerializeField] bool calageOnlyBuild = true;
+
+    [Header("Jeu : recalage automatique (résolution des ancres)")]
     [SerializeField] int maxRetries = 3;
     [SerializeField] float retryDelaySeconds = 3f;
 
@@ -85,13 +96,16 @@ public class GameManager : MonoBehaviour
     [Tooltip("Matériau des sphères (URP/Lit ou Unlit). Une couleur différente est appliquée par ancre.")]
     [SerializeField] Material markerMaterial;
     [SerializeField] float markerDiameter = 0.15f;
+    [Tooltip("Garde la sphère visible sur chaque ancre reconnue pendant le Jeu (utile tant que les activités " +
+             "n'existent pas). À décocher pour la version finale.")]
+    [SerializeField] bool showMarkersInGame = true;
 
     [Header("Jeu")]
     [Tooltip("Masque le spawn si ARCore perd complètement l'ancre.")]
     [SerializeField] bool hideWhenTrackingLost = false;
 
     [Header("Debug")]
-    [Tooltip("Dans l'éditeur (pas d'ARCore) : le Recalage réussit immédiatement avec les spawns tels quels.")]
+    [Tooltip("Dans l'éditeur (pas d'ARCore) : le Jeu active tout de suite les spawns tels quels.")]
     [SerializeField] bool simulateInEditor = true;
 
     [Header("Événements")]
@@ -105,8 +119,10 @@ public class GameManager : MonoBehaviour
     public event Action<bool> GameReadyChanged;
 
     public AppPhase Phase { get; private set; } = AppPhase.Menu;
+    /// <summary>Build limité à la phase Calage : le Jeu n'est pas pris en compte.</summary>
+    public bool CalageOnlyBuild => calageOnlyBuild;
     public string Status { get; private set; } = "";
-    /// <summary>Vrai quand toutes les ancres sont récupérées ET le placement validé : le Jeu est accessible.</summary>
+    /// <summary>Vrai quand un ancres.json avec au moins un ID est disponible : le Jeu est accessible.</summary>
     public bool GameReady { get; private set; }
     public IReadOnlyList<AnchorSlot> Anchors => anchors;
 
@@ -127,8 +143,11 @@ public class GameManager : MonoBehaviour
     string calageMessage = "";
     float nextQualityRefresh;
 
-    // ---- état Recalage
-    bool placementValidated;
+    // Identifie cette session AR : toutes les ancres posées pendant un même lancement partagent le même repère.
+    readonly string calageSessionId = Guid.NewGuid().ToString("N");
+    bool calageStaleWarning;               // le JSON contient des ancres d'une autre session (repères incompatibles)
+
+    // ---- état Jeu
     bool allResolvedNotified;
 
     static bool InEditor
@@ -156,7 +175,14 @@ public class GameManager : MonoBehaviour
             if (slot.spawnPoint != null)
                 slot.spawnPoint.gameObject.SetActive(false);
 
-        SetStatus("Choisis une phase : Calage, Recalage ou Jeu.");
+        if (calageOnlyBuild)
+        {
+            SetStatus("Appuie sur Calage pour placer les ancres sur les plans ciblés.");
+            return;
+        }
+
+        SetStatus("Appuie sur Jeu pour retrouver les ancres, ou sur Calage (développeur) pour les placer.");
+        StartCoroutine(RefreshReadyFromFile());
     }
 
     void Update()
@@ -166,11 +192,34 @@ public class GameManager : MonoBehaviour
             case AppPhase.Calage:
                 UpdateCalage();
                 break;
-            case AppPhase.Recalage:
             case AppPhase.Jeu:
                 RefreshVisibility();
                 break;
         }
+    }
+
+    /// <summary>Le bouton Jeu est accessible dès qu'un ancres.json contenant des IDs existe.</summary>
+    IEnumerator RefreshReadyFromFile()
+    {
+        if (Simulating)
+        {
+            SetReady(true);
+            yield break;
+        }
+
+        AnchorFile file = null;
+        yield return AnchorStore.Load(f => file = f);
+        SetReady(HasAnyId(file));
+    }
+
+    static bool HasAnyId(AnchorFile file)
+    {
+        if (file == null)
+            return false;
+        foreach (var r in file.anchors)
+            if (!string.IsNullOrWhiteSpace(r.cloudAnchorId))
+                return true;
+        return false;
     }
 
     void OnDestroy()
@@ -184,9 +233,7 @@ public class GameManager : MonoBehaviour
     {
         StopRunningWork();
         ClearAnchors();
-        placementValidated = false;
         allResolvedNotified = false;
-        SetReady(false);
         SetPhase(AppPhase.Calage);
 
         calageSession++;       // invalide un éventuel hébergement encore en cours
@@ -206,27 +253,25 @@ public class GameManager : MonoBehaviour
         StartCoroutine(CalageInit(calageSession));
     }
 
-    public void StartRecalage()
-    {
-        StopRunningWork();
-        ClearCalagePreviews();
-        SetPhase(AppPhase.Recalage);
-        StartCoroutine(RecalageRoutine());
-    }
-
+    /// <summary>Bouton Jeu : lance la recherche automatique des ancres (le recalage se fait en jouant).</summary>
     public void StartGame()
     {
+        if (calageOnlyBuild)
+        {
+            SetStatus("Le Jeu n'est pas disponible dans cette version : seul le Calage est actif.");
+            return;
+        }
         if (!GameReady)
         {
-            SetStatus("Le Jeu est accessible une fois les ancres récupérées et validées (Recalage).");
+            SetStatus("Jeu indisponible : aucun ancres.json. Fais d'abord le Calage (développeur).");
             return;
         }
 
         StopRunningWork();
         ClearCalagePreviews();
+        allResolvedNotified = false;
         SetPhase(AppPhase.Jeu);
-        SetStatus("Jeu en cours.");
-        onGameStarted?.Invoke();
+        StartCoroutine(GameRoutine());
     }
 
     public bool TryGetSpawn(string label, out Transform spawn)
@@ -254,6 +299,9 @@ public class GameManager : MonoBehaviour
             yield break;
 
         calageFile = file ?? new AnchorFile();
+        // Les ancres déjà enregistrées par une autre session AR n'ont pas le même repère que celles
+        // qu'on va poser maintenant : le Recaler dans Unity ne pourrait pas les combiner.
+        calageStaleWarning = calageFile.anchors.Exists(r => r.calageSessionId != calageSessionId);
         calageReady = true;
         SetCalageMessage(PromptForSlot());
     }
@@ -265,6 +313,9 @@ public class GameManager : MonoBehaviour
                       "Touche l'écran sur le sol détecté pour placer l'ancre, puis appuie sur Valider l'ancre.";
         if (FindRecord(slot.label) != null)
             text += "\n(Une ancre est déjà enregistrée : la valider la remplacera.)";
+        if (calageStaleWarning)
+            text += "\nAttention : ancres.json contient des ancres d'une session précédente. " +
+                    "Pour un Recaler correct, repose les 4 ancres dans cette même session.";
         return text;
     }
 
@@ -408,6 +459,11 @@ public class GameManager : MonoBehaviour
                 return;
             }
 
+            // Pose de l'ancre dans le repère de la session AR (= repère local de l'XR Origin, celui que
+            // ARCore utilise), pour que le Recaler dans Unity puisse la placer par rapport aux autres.
+            Transform space = anchorManager.transform;
+            Transform at = slot.localAnchor.transform;
+
             // Enregistrement immédiat : on ajoute (ou remplace) cette ancre dans le JSON.
             calageFile.anchors.RemoveAll(r => r.label == slot.label);
             calageFile.anchors.Add(new AnchorRecord
@@ -416,16 +472,26 @@ public class GameManager : MonoBehaviour
                 cloudAnchorId = result.CloudAnchorId,
                 hostedAtUtc = DateTime.UtcNow.ToString("o"),
                 ttlDays = ttlDays,
+                calageSessionId = calageSessionId,
+                position = space.InverseTransformPoint(at.position),
+                rotation = Quaternion.Inverse(space.rotation) * at.rotation,
             });
             calageFile.anchors.Sort((a, b) => SlotIndex(a.label).CompareTo(SlotIndex(b.label)));
+            // Le Calage change les ancres : les décalages d'un ancien Recaler ne sont plus valables.
+            calageFile.recaled = false;
+            foreach (var r in calageFile.anchors)
+                r.hasOffset = false;
             AnchorStore.Save(calageFile);
+            if (!calageOnlyBuild)
+                SetReady(true);
 
             slot.cloudAnchorId = result.CloudAnchorId;
             calageIndex++;
 
             if (calageIndex >= anchors.Count)
-                SetCalageMessage($"Calage terminé : {anchors.Count} ancres enregistrées.\n" +
-                                 "Tu peux passer au Recalage.");
+                SetCalageMessage($"Calage terminé : {anchors.Count} ancres hébergées (Cloud Anchors).\n" +
+                                 $"Coordonnées enregistrées dans {AnchorStore.FolderName}/{AnchorStore.FileName}\n" +
+                                 "(Unity > AnchorRecalibration > Importer depuis le téléphone).");
             else
                 SetCalageMessage($"« {slot.label} » enregistrée ({calageIndex}/{anchors.Count}).\n{PromptForSlot()}");
         }
@@ -466,7 +532,14 @@ public class GameManager : MonoBehaviour
         DiscardLocalAnchor(slot);
         slot.cloudAnchorId = "";
         if (calageFile.anchors.RemoveAll(r => r.label == slot.label) > 0)
+        {
+            calageFile.recaled = false;
+            foreach (var r in calageFile.anchors)
+                r.hasOffset = false;
             AnchorStore.Save(calageFile);
+            if (!calageOnlyBuild)
+                SetReady(HasAnyId(calageFile));
+        }
 
         SetCalageMessage($"Ancre « {slot.label} » annulée et retirée du JSON.\n{PromptForSlot()}");
     }
@@ -578,24 +651,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------ phase 2 : Recalage
+    // ------------------------------------------------------------------ phase 3 : Jeu (recalage automatique)
 
-    /// <summary>Toutes les ancres sont récupérées et le placement n'est pas encore validé.</summary>
-    public bool CanValidatePlacement =>
-        Phase == AppPhase.Recalage && !placementValidated && AllResolved();
-
-    /// <summary>Bouton « Valider les ancres » : l'utilisateur confirme que les sphères sont bien placées.</summary>
-    public void ValidatePlacement()
-    {
-        if (!CanValidatePlacement)
-            return;
-
-        placementValidated = true;
-        UpdateReady();
-        UpdateRecalageStatus();
-    }
-
-    IEnumerator RecalageRoutine()
+    IEnumerator GameRoutine()
     {
         AnchorFile file = null;
         yield return AnchorStore.Load(f => file = f);
@@ -603,17 +661,22 @@ public class GameManager : MonoBehaviour
 
         if (Simulating)
         {
+            // Éditeur : pas d'ARCore, on active les spawns tels quels (ils sont déjà bien placés dans la scène).
             for (int i = 0; i < anchors.Count; i++)
             {
                 var slot = anchors[i];
                 if (slot.spawnPoint == null || slot.resolved) continue;
-                slot.marker = CreateMarker(i, null, Vector3.zero);
-                slot.marker.transform.position = slot.spawnPoint.position;
+                if (showMarkersInGame)
+                {
+                    slot.marker = CreateMarker(i, null, Vector3.zero);
+                    slot.marker.transform.position = slot.spawnPoint.position;
+                }
                 slot.resolved = true;
+                NotifyActivityLoaded(slot);
             }
             RefreshVisibility();
-            UpdateReady();
-            UpdateRecalageStatus();
+            UpdateGameStatus();
+            onGameStarted?.Invoke();
             yield break;
         }
 
@@ -624,23 +687,28 @@ public class GameManager : MonoBehaviour
         foreach (var slot in anchors)
             if (slot.spawnPoint == null || string.IsNullOrWhiteSpace(slot.cloudAnchorId))
                 missing++;
-        if (missing > 0)
+        if (missing == anchors.Count)
         {
-            SetStatus($"{missing} ancre(s) sans ID : fais d'abord le Calage de toutes les ancres.");
+            SetStatus("Aucune ancre dans ancres.json : fais d'abord le Calage.");
             yield break;
         }
+        if (missing > 0)
+            Debug.LogWarning($"[GameManager] {missing} activité(s) sans ID dans ancres.json (ou sans spawn) : ignorées.");
 
         SetStatus("Initialisation AR... Filme l'environnement.");
         while (ARSession.state != ARSessionState.SessionTracking)
             yield return null;
 
-        UpdateRecalageStatus();
-        UpdateReady(); // si tout était déjà résolu lors d'un passage précédent
+        UpdateGameStatus();
+        onGameStarted?.Invoke();
+
+        // Toutes les ancres sont cherchées en même temps : la première zone scannée charge son activité.
         foreach (var slot in anchors)
-            if (!slot.resolved)
+            if (!slot.resolved && slot.spawnPoint != null && !string.IsNullOrWhiteSpace(slot.cloudAnchorId))
                 StartCoroutine(ResolveRoutine(slot));
     }
 
+    /// <summary>Applique ancres.json aux emplacements : ID de l'ancre et décalage calculé par le Recaler.</summary>
     void ApplyFile(AnchorFile file)
     {
         if (file == null)
@@ -650,17 +718,25 @@ public class GameManager : MonoBehaviour
         {
             // La correspondance se fait uniquement par nom d'activité.
             AnchorRecord rec = file.anchors.Find(r => r.label == slot.label);
-            if (rec == null || string.IsNullOrWhiteSpace(rec.cloudAnchorId) ||
-                slot.cloudAnchorId == rec.cloudAnchorId)
+            if (rec == null || string.IsNullOrWhiteSpace(rec.cloudAnchorId))
                 continue;
 
-            // Nouvel ID : l'ancienne ancre résolue n'est plus valable.
-            DestroyCloudAnchor(slot);
-            slot.resolved = false;
-            slot.cloudAnchorId = rec.cloudAnchorId;
-            placementValidated = false;
+            if (slot.cloudAnchorId != rec.cloudAnchorId)
+            {
+                // Nouvel ID : l'ancienne ancre résolue n'est plus valable.
+                DestroyCloudAnchor(slot);
+                slot.resolved = false;
+                slot.cloudAnchorId = rec.cloudAnchorId;
+                allResolvedNotified = false;
+            }
+
+            slot.hasRecaledOffset = rec.hasOffset;
+            slot.recaledPosition = rec.offsetPosition;
+            slot.recaledRotation = rec.offsetRotation;
+            if (!rec.hasOffset)
+                Debug.LogWarning($"[GameManager] '{slot.label}' : ancres.json n'est pas recalé dans Unity. " +
+                                 "Décalage de secours de l'Inspector utilisé.");
         }
-        UpdateReady();
     }
 
     IEnumerator ResolveRoutine(AnchorSlot slot)
@@ -669,6 +745,8 @@ public class GameManager : MonoBehaviour
 
         for (int attempt = 0; attempt <= maxRetries; attempt++)
         {
+            // La promesse reste en attente tant que l'ancre n'est pas reconnue : le joueur peut mettre
+            // un moment à arriver dans la bonne zone.
             slot.promise = anchorManager.ResolveCloudAnchorAsync(id);
             yield return slot.promise;
 
@@ -698,10 +776,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>L'ancre est reconnue : le spawn de l'activité se place dessus et l'activité est chargée.</summary>
     void OnResolved(AnchorSlot slot, ARCloudAnchor anchor)
     {
         slot.anchor = anchor;
         slot.resolved = true;
+
+        Vector3 localPos = slot.hasRecaledOffset ? slot.recaledPosition : slot.localPositionOffset;
+        Quaternion localRot = slot.hasRecaledOffset ? slot.recaledRotation : Quaternion.Euler(slot.localEulerOffset);
 
         if (slot.spawnPoint != null)
         {
@@ -714,20 +796,30 @@ public class GameManager : MonoBehaviour
             }
             // Le spawn suit désormais l'ancre (ARCore corrige sa pose en continu).
             slot.spawnPoint.SetParent(anchor.transform, false);
-            slot.spawnPoint.localPosition = slot.localPositionOffset;
-            slot.spawnPoint.localRotation = Quaternion.Euler(slot.localEulerOffset);
+            slot.spawnPoint.localPosition = localPos;
+            slot.spawnPoint.localRotation = localRot;
         }
 
         if (slot.marker != null) Destroy(slot.marker);
-        slot.marker = CreateMarker(anchors.IndexOf(slot), anchor.transform, slot.localPositionOffset);
+        slot.marker = showMarkersInGame ? CreateMarker(anchors.IndexOf(slot), anchor.transform, localPos) : null;
 
-        Debug.Log($"[GameManager] Ancre '{slot.label}' récupérée.");
+        Debug.Log($"[GameManager] Ancre '{slot.label}' reconnue : activité chargée.");
+        NotifyActivityLoaded(slot);
+
+        RefreshVisibility();
+        UpdateGameStatus();
+    }
+
+    void NotifyActivityLoaded(AnchorSlot slot)
+    {
         slot.onResolved?.Invoke(slot.spawnPoint);
         onAnchorResolved?.Invoke(slot.label, slot.spawnPoint);
 
-        RefreshVisibility();
-        UpdateRecalageStatus();
-        UpdateReady();
+        if (!allResolvedNotified && AllResolved())
+        {
+            allResolvedNotified = true;
+            onAllAnchorsResolved?.Invoke();
+        }
     }
 
     bool AllResolved()
@@ -740,36 +832,20 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-    void UpdateRecalageStatus()
+    void UpdateGameStatus()
     {
         int done = 0;
+        string last = null;
         foreach (var s in anchors)
-            if (s.resolved) done++;
+            if (s.resolved) { done++; last = s.label; }
 
-        if (done < anchors.Count)
-            SetStatus($"Ancres récupérées : {done}/{anchors.Count}. Scanne l'environnement autour des zones de jeu.");
-        else if (placementValidated)
-            SetStatus("Placement validé. Le bouton Jeu est disponible.");
+        if (done == 0)
+            SetStatus("Scanne la zone d'une activité pour la faire apparaître.");
+        else if (done < anchors.Count)
+            SetStatus($"Activité chargée : « {last} ». Ancres reconnues : {done}/{anchors.Count}.\n" +
+                      "Continue d'explorer pour trouver les autres.");
         else
-            SetStatus($"Ancres récupérées : {done}/{anchors.Count}.\n" +
-                      "Vérifie la position des sphères, puis appuie sur Valider les ancres.");
-    }
-
-    void UpdateReady()
-    {
-        bool all = AllResolved();
-        if (!all)
-        {
-            allResolvedNotified = false;
-            placementValidated = false; // une ancre perdue : il faut revalider
-        }
-        else if (!allResolvedNotified)
-        {
-            allResolvedNotified = true;
-            onAllAnchorsResolved?.Invoke();
-        }
-
-        SetReady(all && placementValidated);
+            SetStatus($"Toutes les ancres sont reconnues ({done}/{anchors.Count}). Bon jeu !");
     }
 
     void SetReady(bool ready)
@@ -790,7 +866,7 @@ public class GameManager : MonoBehaviour
 
     void RefreshVisibility()
     {
-        bool showMarkers = Phase == AppPhase.Calage || Phase == AppPhase.Recalage;
+        bool showMarkers = Phase == AppPhase.Calage || (Phase == AppPhase.Jeu && showMarkersInGame);
         foreach (var slot in anchors)
         {
             bool tracked = slot.anchor == null || slot.anchor.trackingState != TrackingState.None;
