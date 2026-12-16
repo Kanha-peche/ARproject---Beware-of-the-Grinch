@@ -13,6 +13,19 @@ MonoBehaviour:
   m_Name: GsplatURPFeature
   m_EditorClassIdentifier: Gsplat::Gsplat.GsplatURPFeature
   m_Active: 1
+--- !u!114 &-5888883219704092226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b019caa33e147829f48e2b15958f84, type: 3}
+  m_Name: ARCommandBufferSupportRendererFeature
+  m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARCommandBufferSupportRendererFeature
+  m_Active: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40,9 +53,10 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 3239328064754543239}
   - {fileID: -8292946244866825486}
-  m_RendererFeatureMap: 87eaa552b667f42cf2a24d055489e98c
+  - {fileID: -5888883219704092226}
+  m_RendererFeatureMap: 87eaa552b667f42cf2a24d055489e98cbe69c78de97b46ae
   m_UseNativeRenderPass: 0
-  xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
+  xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
   m_PrepassLayerMask:

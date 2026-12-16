@@ -373,12 +373,19 @@ public class GameManager : MonoBehaviour
         try
         {
             Transform cam = GetCameraTransform();
-            if (cam != null &&
-                anchorManager.EstimateFeatureMapQualityForHosting(new Pose(cam.position, cam.rotation)) < minQuality)
+            if (cam != null)
             {
-                SetCalageMessage("Qualité de la zone insuffisante. Tourne autour de l'endroit, " +
-                                 "puis appuie à nouveau sur Valider l'ancre.");
-                return;
+                if (!TryEstimateQuality(cam, out FeatureMapQuality quality, out string trackingProblem))
+                {
+                    SetCalageMessage(trackingProblem + "\nAppuie à nouveau sur Valider l'ancre quand le suivi est rétabli.");
+                    return;
+                }
+                if (quality < minQuality)
+                {
+                    SetCalageMessage("Qualité de la zone insuffisante. Tourne autour de l'endroit, " +
+                                     "puis appuie à nouveau sur Valider l'ancre.");
+                    return;
+                }
             }
 
             SetCalageMessage($"Hébergement de « {slot.label} »... garde la zone dans le champ de la caméra.");
@@ -495,12 +502,71 @@ public class GameManager : MonoBehaviour
             Transform cam = GetCameraTransform();
             if (cam != null)
             {
-                var q = anchorManager.EstimateFeatureMapQualityForHosting(new Pose(cam.position, cam.rotation));
-                text += "\nQualité de la zone : " + QualityLabel(q);
+                if (TryEstimateQuality(cam, out FeatureMapQuality q, out string trackingProblem))
+                    text += "\nQualité de la zone : " + QualityLabel(q);
+                else
+                    text += "\n" + trackingProblem;
             }
         }
         SetStatus(text);
     }
+
+    /// <summary>
+    /// Estime la qualité de la zone, mais seulement si ARCore suit la caméra : sinon l'estimation échoue
+    /// (ErrorNotTracking) et serait prise à tort pour une « qualité insuffisante ».
+    /// </summary>
+    bool TryEstimateQuality(Transform cam, out FeatureMapQuality quality, out string trackingProblem)
+    {
+        quality = FeatureMapQuality.Insufficient;
+        trackingProblem = null;
+
+        if (ARSession.state != ARSessionState.SessionTracking)
+        {
+            trackingProblem = "Suivi AR en cours d'initialisation... bouge lentement le téléphone.";
+            return false;
+        }
+
+        switch (ARSession.notTrackingReason)
+        {
+            case NotTrackingReason.None:
+                break;
+            case NotTrackingReason.ExcessiveMotion:
+                trackingProblem = "Suivi perdu : mouvement trop rapide. Ralentis.";
+                return false;
+            case NotTrackingReason.InsufficientLight:
+                trackingProblem = "Suivi perdu : pas assez de lumière.";
+                return false;
+            case NotTrackingReason.InsufficientFeatures:
+                trackingProblem = "Suivi perdu : surface trop uniforme. Filme une zone avec du relief ou des motifs.";
+                return false;
+            case NotTrackingReason.Relocalizing:
+                trackingProblem = "Suivi perdu : relocalisation en cours. Reviens vers la zone déjà scannée.";
+                return false;
+            default:
+                trackingProblem = "Suivi AR indisponible (" + ARSession.notTrackingReason + "). Bouge lentement le téléphone.";
+                return false;
+        }
+
+        // ARCore Extensions transmet cette pose telle quelle à ARCore, qui attend la pose de la caméra
+        // dans SON repère (celui de l'XR Origin), pas dans le repère monde d'Unity. Si l'XR Origin n'est
+        // pas à l'identité (ici il est décalé), la pose monde pointe à des mètres de la zone scannée et
+        // la qualité est toujours « insuffisante ». On convertit donc monde -> repère de l'XR Origin.
+        Transform space = anchorManager.transform;
+        var sessionPose = new Pose(
+            space.InverseTransformPoint(cam.position),
+            Quaternion.Inverse(space.rotation) * cam.rotation);
+
+        quality = anchorManager.EstimateFeatureMapQualityForHosting(sessionPose);
+
+        if ((int)quality != lastLoggedQuality)
+        {
+            lastLoggedQuality = (int)quality;
+            Debug.Log($"[GameManager] Qualité de la zone : {quality}");
+        }
+        return true;
+    }
+
+    int lastLoggedQuality = -1;
 
     static string QualityLabel(FeatureMapQuality q)
     {

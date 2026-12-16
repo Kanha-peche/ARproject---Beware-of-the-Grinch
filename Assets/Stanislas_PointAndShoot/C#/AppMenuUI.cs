@@ -25,6 +25,11 @@ public class AppMenuUI : MonoBehaviour
     [SerializeField] GameObject recalageTools;
     [SerializeField] Button validatePlacementButton;
 
+    [Header("Debug")]
+    [SerializeField] PlaneDebugView planeDebug;
+    [SerializeField] Button planeDebugButton;
+    [SerializeField] TMP_Text planeDebugLabel;
+
     [Header("Texte")]
     [SerializeField] TMP_Text statusText;
 
@@ -34,6 +39,15 @@ public class AppMenuUI : MonoBehaviour
 
     void OnEnable()
     {
+        if (planeDebug == null)
+            planeDebug = FindFirstObjectByType<PlaneDebugView>();
+        if (planeDebug != null && planeDebugButton != null)
+        {
+            planeDebugButton.onClick.AddListener(planeDebug.Toggle);
+            planeDebug.VisibilityChanged += OnPlaneDebugChanged;
+            OnPlaneDebugChanged(planeDebug.Visible);
+        }
+
         if (gameManager == null)
             gameManager = FindFirstObjectByType<GameManager>();
         if (gameManager == null)
@@ -56,6 +70,12 @@ public class AppMenuUI : MonoBehaviour
 
     void OnDisable()
     {
+        if (planeDebug != null && planeDebugButton != null)
+        {
+            planeDebugButton.onClick.RemoveListener(planeDebug.Toggle);
+            planeDebug.VisibilityChanged -= OnPlaneDebugChanged;
+        }
+
         if (gameManager == null)
             return;
 
@@ -84,6 +104,14 @@ public class AppMenuUI : MonoBehaviour
             undoButton.interactable = gameManager.CanUndoCalage;
         if (validatePlacementButton != null)
             validatePlacementButton.interactable = gameManager.CanValidatePlacement;
+    }
+
+    void OnPlaneDebugChanged(bool visible)
+    {
+        if (planeDebugLabel != null)
+            planeDebugLabel.text = visible ? "Plans : ON" : "Plans : OFF";
+        if (planeDebugButton != null && planeDebugButton.targetGraphic != null)
+            planeDebugButton.targetGraphic.color = visible ? new Color(1f, 0.92f, 0.2f) : normalColor;
     }
 
     void OnPhaseChanged(AppPhase _) => Refresh();
