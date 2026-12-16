@@ -1,0 +1,251 @@
+fileFormatVersion: 2
+guid: 4a7f61d47fe854546b713f5ceb6e511f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 377266839713275425
+    second: Conveyor Rail Track_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Conveyor Rail Track_1
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 456
+        width: 2522
+        height: 580
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 715c5f485aca6104dba730df37303bba
+      internalID: 1846734716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d3d73dbc2310c6c4f981dcecaea04cd6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Conveyor Rail Track_0: 377266839713275425
+      Conveyor Rail Track_1: 1846734716
+      Conveyor Rail Track_10: 1014254593
+      Conveyor Rail Track_11: 1820377989
+      Conveyor Rail Track_12: -1636327111
+      Conveyor Rail Track_13: 817943406
+      Conveyor Rail Track_14: -1280369578
+      Conveyor Rail Track_15: 55842250
+      Conveyor Rail Track_16: -665537322
+      Conveyor Rail Track_17: 412158618
+      Conveyor Rail Track_18: 409444048
+      Conveyor Rail Track_19: 1323114894
+      Conveyor Rail Track_2: -251149625
+      Conveyor Rail Track_20: 30195669
+      Conveyor Rail Track_21: -1996009404
+      Conveyor Rail Track_22: 150449622
+      Conveyor Rail Track_23: 1241843325
+      Conveyor Rail Track_24: 1048465879
+      Conveyor Rail Track_25: 1906338606
+      Conveyor Rail Track_26: -1341148051
+      Conveyor Rail Track_27: 1296970291
+      Conveyor Rail Track_28: 1958657982
+      Conveyor Rail Track_29: -196786749
+      Conveyor Rail Track_3: 819757295
+      Conveyor Rail Track_30: -2003244389
+      Conveyor Rail Track_31: -1578122287
+      Conveyor Rail Track_32: 898967097
+      Conveyor Rail Track_33: 940136590
+      Conveyor Rail Track_34: 545770652
+      Conveyor Rail Track_35: 1656307375
+      Conveyor Rail Track_36: 646940269
+      Conveyor Rail Track_37: 1482731949
+      Conveyor Rail Track_38: -1884413610
+      Conveyor Rail Track_39: -170650580
+      Conveyor Rail Track_4: -379113041
+      Conveyor Rail Track_40: 1468616953
+      Conveyor Rail Track_41: -841057267
+      Conveyor Rail Track_42: -884839453
+      Conveyor Rail Track_43: 1134581660
+      Conveyor Rail Track_44: 171296348
+      Conveyor Rail Track_45: -1863549326
+      Conveyor Rail Track_46: -660806784
+      Conveyor Rail Track_47: -2018323971
+      Conveyor Rail Track_48: -48346451
+      Conveyor Rail Track_49: -57029581
+      Conveyor Rail Track_5: 1464097912
+      Conveyor Rail Track_50: -484370276
+      Conveyor Rail Track_51: 1938792043
+      Conveyor Rail Track_52: -1814273343
+      Conveyor Rail Track_53: 1259174320
+      Conveyor Rail Track_54: -1028683813
+      Conveyor Rail Track_55: -1851674300
+      Conveyor Rail Track_56: -427557958
+      Conveyor Rail Track_57: -1074077296
+      Conveyor Rail Track_58: -712646241
+      Conveyor Rail Track_59: -1044090803
+      Conveyor Rail Track_6: -421718862
+      Conveyor Rail Track_60: 2056230452
+      Conveyor Rail Track_61: -344930344
+      Conveyor Rail Track_62: 271005312
+      Conveyor Rail Track_63: -1039068571
+      Conveyor Rail Track_64: 286375330
+      Conveyor Rail Track_65: -1517285865
+      Conveyor Rail Track_66: 1823570656
+      Conveyor Rail Track_67: -2089413730
+      Conveyor Rail Track_68: -325398302
+      Conveyor Rail Track_69: -774052607
+      Conveyor Rail Track_7: -367891227
+      Conveyor Rail Track_70: 793524315
+      Conveyor Rail Track_71: 494244714
+      Conveyor Rail Track_72: 1319861903
+      Conveyor Rail Track_73: -2033641343
+      Conveyor Rail Track_74: 852816572
+      Conveyor Rail Track_75: -1233732235
+      Conveyor Rail Track_76: 162773422
+      Conveyor Rail Track_77: 320945844
+      Conveyor Rail Track_78: 1411216296
+      Conveyor Rail Track_79: 1348227005
+      Conveyor Rail Track_8: -367484138
+      Conveyor Rail Track_80: -1037990869
+      Conveyor Rail Track_9: -436102460
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

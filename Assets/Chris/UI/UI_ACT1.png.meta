@@ -1,0 +1,398 @@
+fileFormatVersion: 2
+guid: bda3ec6f2a64825459205966a7431d1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5418427558013661036
+    second: Gemini_Generated_Image_3k8tcj3k8tcj3k8t_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_ACT1_5
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 881
+        width: 532
+        height: 521
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91b10a8434d1c984c8b545fe5fbb94c1
+      internalID: -1479104081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_ACT1_6
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 875
+        width: 439
+        height: 510
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a65565e211e92054f9aa6dbf81038a6d
+      internalID: -1189087952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_ACT1_7
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 889
+        width: 485
+        height: 525
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e02bd5b2cdf7434194d2ed38223d65f
+      internalID: 292335659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_ACT1_8
+      rect:
+        serializedVersion: 2
+        x: 2071
+        y: 892
+        width: 525
+        height: 523
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0986644073898554b8e7729dfeeda98a
+      internalID: -2106795873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_ACT1_9
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 71
+        width: 512
+        height: 784
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 413dec0c8ad0f3c4b92f8ad6179db20b
+      internalID: 653787658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_ACT1_10
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 103
+        width: 708
+        height: 629
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f53017eb091db8843a1df8e3ed3c9157
+      internalID: -572930006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_ACT1_15
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 77
+        width: 770
+        height: 375
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83aafb4367f522e4592c290c9a7912eb
+      internalID: 103693902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f9ef9c5a0cdc7ed4a85f92e3dc597a0f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      UI_ACT1_0: 966086189
+      UI_ACT1_1: 949127253
+      UI_ACT1_10: -572930006
+      UI_ACT1_11: -902040230
+      UI_ACT1_12: -51662066
+      UI_ACT1_13: -605027662
+      UI_ACT1_14: 1982118638
+      UI_ACT1_15: 103693902
+      UI_ACT1_16: 580419219
+      UI_ACT1_17: -969615629
+      UI_ACT1_18: -1701051713
+      UI_ACT1_19: 1033614320
+      UI_ACT1_2: 970902565
+      UI_ACT1_20: -1754187927
+      UI_ACT1_21: 333024979
+      UI_ACT1_22: -863626298
+      UI_ACT1_23: -529678684
+      UI_ACT1_24: -1283084095
+      UI_ACT1_25: 1855719982
+      UI_ACT1_26: 562337078
+      UI_ACT1_27: -1124709116
+      UI_ACT1_28: 1559507468
+      UI_ACT1_29: 384472655
+      UI_ACT1_3: -42073550
+      UI_ACT1_30: -1893045109
+      UI_ACT1_31: 1259763587
+      UI_ACT1_32: -625568284
+      UI_ACT1_33: 277054597
+      UI_ACT1_34: -2101788297
+      UI_ACT1_35: -1306856320
+      UI_ACT1_36: -1797755465
+      UI_ACT1_37: -1968793960
+      UI_ACT1_38: -1261811462
+      UI_ACT1_39: 1096967117
+      UI_ACT1_4: -1197096624
+      UI_ACT1_40: 607499577
+      UI_ACT1_41: 227588424
+      UI_ACT1_42: 514990563
+      UI_ACT1_43: 1900802620
+      UI_ACT1_44: 1521116711
+      UI_ACT1_45: 821808371
+      UI_ACT1_46: -1719262880
+      UI_ACT1_47: 1968207093
+      UI_ACT1_48: 1736414231
+      UI_ACT1_49: 1163399838
+      UI_ACT1_5: -1479104081
+      UI_ACT1_50: -1298914185
+      UI_ACT1_51: -1311179633
+      UI_ACT1_52: -1742061584
+      UI_ACT1_53: -282451003
+      UI_ACT1_54: 1221267644
+      UI_ACT1_55: -1994829569
+      UI_ACT1_56: -1817091611
+      UI_ACT1_57: 1442202098
+      UI_ACT1_58: 1276835139
+      UI_ACT1_59: -1451512135
+      UI_ACT1_6: -1189087952
+      UI_ACT1_60: -1542435928
+      UI_ACT1_61: 2048529782
+      UI_ACT1_62: 178976568
+      UI_ACT1_63: 1947229541
+      UI_ACT1_64: -1098298075
+      UI_ACT1_65: 481873126
+      UI_ACT1_66: -257068602
+      UI_ACT1_67: -1837970328
+      UI_ACT1_68: -642221056
+      UI_ACT1_69: -719553826
+      UI_ACT1_7: 292335659
+      UI_ACT1_70: 1154493756
+      UI_ACT1_71: 1271786466
+      UI_ACT1_72: -325688749
+      UI_ACT1_73: -1519847062
+      UI_ACT1_74: 1173474158
+      UI_ACT1_75: -1789639595
+      UI_ACT1_76: -2083532204
+      UI_ACT1_77: 911486775
+      UI_ACT1_78: -422368628
+      UI_ACT1_79: 606779216
+      UI_ACT1_8: -2106795873
+      UI_ACT1_80: -917032683
+      UI_ACT1_81: -742572385
+      UI_ACT1_82: -1054074352
+      UI_ACT1_83: 680391931
+      UI_ACT1_84: -1344054649
+      UI_ACT1_85: 1737972331
+      UI_ACT1_86: -161183201
+      UI_ACT1_87: -1410266827
+      UI_ACT1_88: -1770388135
+      UI_ACT1_89: 387387061
+      UI_ACT1_9: 653787658
+      UI_ACT1_90: 1384805534
+      UI_ACT1_91: -1712907160
+      UI_ACT1_92: -1528128758
+      UI_ACT1_93: 175456713
+      UI_ACT1_94: -888471558
+      UI_ACT1_95: -1897555418
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,248 @@
+fileFormatVersion: 2
+guid: 52cd5ce1b4186ae4f91fc036bb1cbfdd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3076291629898736766
+    second: UI_Staff_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_Staff_16
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 436
+        width: 2305
+        height: 652
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39f880b97ea5a424097d2713fd66e1e8
+      internalID: 356588703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e25e9789824585d4da171cbd3c3ffc26
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      UI_Staff_0: -3076291629898736766
+      UI_Staff_1: 1833520438
+      UI_Staff_10: 1925772695
+      UI_Staff_11: -618092240
+      UI_Staff_12: -1191369878
+      UI_Staff_13: -1837958564
+      UI_Staff_14: 616696852
+      UI_Staff_15: -414485783
+      UI_Staff_16: 356588703
+      UI_Staff_17: 775705340
+      UI_Staff_18: -358484374
+      UI_Staff_19: 1083883277
+      UI_Staff_2: 259367941
+      UI_Staff_20: -958961534
+      UI_Staff_21: -1196189580
+      UI_Staff_22: 1967386305
+      UI_Staff_23: -547969019
+      UI_Staff_24: 1621249350
+      UI_Staff_25: 1763058
+      UI_Staff_26: -73053095
+      UI_Staff_27: 469284556
+      UI_Staff_28: 948876367
+      UI_Staff_29: 285821248
+      UI_Staff_3: 1510330693
+      UI_Staff_30: -903109360
+      UI_Staff_31: -372271771
+      UI_Staff_32: 2007328741
+      UI_Staff_33: 620773615
+      UI_Staff_34: 716211955
+      UI_Staff_35: 2104801846
+      UI_Staff_36: 1574012486
+      UI_Staff_37: 694761461
+      UI_Staff_38: -1807132876
+      UI_Staff_39: -223090780
+      UI_Staff_4: -1133152277
+      UI_Staff_40: 1612924667
+      UI_Staff_41: -1020718427
+      UI_Staff_42: -1396574681
+      UI_Staff_43: 1482317680
+      UI_Staff_44: 1130333024
+      UI_Staff_45: 495445706
+      UI_Staff_46: -366239665
+      UI_Staff_47: 1454483967
+      UI_Staff_48: -1286275818
+      UI_Staff_49: 812278491
+      UI_Staff_5: -477265555
+      UI_Staff_50: 749856451
+      UI_Staff_51: -1998765077
+      UI_Staff_52: -2038985504
+      UI_Staff_53: 666481313
+      UI_Staff_54: 1354203998
+      UI_Staff_55: -1231714808
+      UI_Staff_56: 887338167
+      UI_Staff_57: 506696252
+      UI_Staff_58: -890704234
+      UI_Staff_59: 794299167
+      UI_Staff_6: 210692723
+      UI_Staff_60: 1397824662
+      UI_Staff_61: 26841035
+      UI_Staff_62: -2061691210
+      UI_Staff_63: -39930138
+      UI_Staff_64: -735455518
+      UI_Staff_65: -1336669529
+      UI_Staff_66: -1482337520
+      UI_Staff_67: -387242859
+      UI_Staff_68: 1344723037
+      UI_Staff_69: -1618758116
+      UI_Staff_7: 1155536954
+      UI_Staff_70: 746568702
+      UI_Staff_71: 1859423478
+      UI_Staff_72: 1614164248
+      UI_Staff_73: -823202895
+      UI_Staff_74: 1270628449
+      UI_Staff_75: -942544220
+      UI_Staff_76: 353950532
+      UI_Staff_77: 1356966637
+      UI_Staff_8: -367045807
+      UI_Staff_9: -376206333
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
