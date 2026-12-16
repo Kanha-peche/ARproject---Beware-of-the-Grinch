@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 621949311234233543}
   - component: {fileID: 6227552606002493909}
   m_Layer: 0
-  m_Name: Bottom-lane Goblins
+  m_Name: Innocent Worker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105,28 +105,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab17dec747209464980e300b337d1c88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Act1GoblinTarget
+  goblinType: 1
   runFrames:
-  - {fileID: -1479104081, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
-  - {fileID: -1189087952, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
-  - {fileID: 292335659, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
-  - {fileID: -2106795873, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
-  dodgeSquishSprite: {fileID: 103693902, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
-  dodgeLongLegsSprite: {fileID: 653787658, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
-  hitDizzySprite: {fileID: -572930006, guid: bda3ec6f2a64825459205966a7431d1a, type: 3}
+  - {fileID: 9182792496325455767, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
+  - {fileID: -1225403579, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
+  - {fileID: 93851934, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
+  - {fileID: -1430031023, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
+  dodgeSprites:
+  - {fileID: 1204057992, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
+  - {fileID: -1813493026, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
+  hitDizzySprite: {fileID: -1813493026, guid: b3ec87e0efe68f04baea7b73cf102afb, type: 3}
   runFps: 10
   moveSpeed: 0.65
   movingRight: 1
   billboardY: 0
-  dodgeChance: 0.6
+  dodgeChance: 0.1
   maxDodgesPerGoblin: 1
   dodgeDuration: 0.55
   postDodgeSpeedBoost: 1.25
   hitPopDuration: 0.45
   hitHopHeight: 0.18
   caughtParticles: {fileID: 0}
-  standaloneTestMode: 0
-  testPatrolHalfWidth: 1
-  testRespawnDelay: 1
   onDodged:
     m_PersistentCalls:
       m_Calls: []

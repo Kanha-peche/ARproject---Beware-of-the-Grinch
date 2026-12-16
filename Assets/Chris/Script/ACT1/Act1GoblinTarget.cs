@@ -2,34 +2,35 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class Act1GoblinTarget : MonoBehaviour
 {
-    [Header("Sprites (Assign All 7 Slices)")]
-    public Sprite[] runFrames;          // Size 4: Top row left-to-right
-    public Sprite dodgeSquishSprite;    // Bottom-left pancake pose
-    public Sprite dodgeLongLegsSprite;  // Bottom-center stilt legs pose
-    public Sprite hitDizzySprite;       // Bottom-right startled pose
+    public enum GoblinType { RedThief, Innocent, GoldenThief }
+
+    [Header("Goblin Identity")]
+    public GoblinType goblinType = GoblinType.RedThief;
+
+    [Header("Sprites (Assign All Slices)")]
+    public Sprite[] runFrames;      // 4 run frames
+    public Sprite[] dodgeSprites;   // Red = 2 poses | Golden = 6-8 poses | Innocent = 0
+    public Sprite hitDizzySprite;   // Caught / dizzy / crying sprite
 
     [Header("Run Animation & Movement")]
     public float runFps = 10f;
     public float moveSpeed = 0.65f;
     public bool movingRight = true;
-    [Tooltip("Keep facing the AR camera horizontally once inside the 3D wall box.")]
+    [Tooltip("Keep facing the AR camera horizontally inside the 3D wall box.")]
     public bool billboardY = false;
 
-    [Header("Click Reaction Odds")]
+    [Header("Dodge Settings")]
     [Range(0f, 1f)]
-    [Tooltip("0.6 = 60% chance to dodge on click, 40% chance to get caught immediately.")]
+    [Tooltip("0.6 for Red Thief, 0.88-0.90 for Golden Thief, 0 for Innocent.")]
     public float dodgeChance = 0.6f;
-    [Tooltip("Caps consecutive dodges so a goblin never feels unkillable (1 = second click always catches).")]
+    [Tooltip("1 for Red Thief, 3-4 for Golden Thief.")]
     public int maxDodgesPerGoblin = 1;
-    public float dodgeDuration = 0.55f;
-    [Tooltip("Cheeky speed multiplier after pulling off a dodge.")]
+    public float dodgeDuration = 0.50f;
+    [Tooltip("Speed multiplier applied after each dodge (use ~1.25 for Red, ~1.12 for Golden).")]
     public float postDodgeSpeedBoost = 1.25f;
 
     [Header("Caught Animation & Effects")]
@@ -37,25 +38,20 @@ public class Act1GoblinTarget : MonoBehaviour
     public float hitHopHeight = 0.18f;
     public ParticleSystem caughtParticles;
 
-    [Header("Standalone Test Mode (Turn OFF When Spawned by Manager)")]
-    public bool standaloneTestMode = true;
-    public float testPatrolHalfWidth = 1.5f;
-    public float testRespawnDelay = 1.0f;
-
-    [Header("Events (For Manager / UI / Audio Later)")]
+    [Header("Events")]
     public UnityEvent onDodged;
     public UnityEvent onCaught;
 
-    public event Action<Act1GoblinTarget> Caught;
+    public event Action<Act1GoblinTarget, bool> HitResult; // (target, wasCaught)
 
     private SpriteRenderer sr;
     private Collider targetCollider;
     private Vector3 baseScale;
-    private Vector3 testOriginLocalPos;
 
     private int currentRunFrame;
     private float animTimer;
     private int dodgesUsed;
+    private int lastDodgeIndex = -1;
     private float currentSpeed;
     private float destroyBoundaryX;
     private bool useDestroyBoundary;
@@ -68,7 +64,6 @@ public class Act1GoblinTarget : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         targetCollider = GetComponent<Collider>();
         baseScale = transform.localScale;
-        testOriginLocalPos = transform.localPosition;
         currentSpeed = moveSpeed;
 
         ApplyFacing();
@@ -76,27 +71,29 @@ public class Act1GoblinTarget : MonoBehaviour
             sr.sprite = runFrames[0];
     }
 
-    /// <summary>
-    /// Called later by the Act 1 Spawner to launch a goblin across a lane.
-    /// </summary>
     public void SetupForLane(Vector3 localStartPos, float speed, bool runRight, float endLocalX)
     {
-        standaloneTestMode = false;
         useDestroyBoundary = true;
         destroyBoundaryX = endLocalX;
 
         transform.localPosition = localStartPos;
+        transform.localRotation = Quaternion.identity;
+        transform.localScale = baseScale;
+
         moveSpeed = speed;
         currentSpeed = speed;
         movingRight = runRight;
         dodgesUsed = 0;
+        lastDodgeIndex = -1;
         state = State.Running;
 
         if (targetCollider != null) targetCollider.enabled = true;
         sr.enabled = true;
         sr.color = Color.white;
-        transform.localScale = baseScale;
         ApplyFacing();
+
+        if (runFrames != null && runFrames.Length > 0)
+            sr.sprite = runFrames[0];
     }
 
     void Update()
@@ -109,20 +106,6 @@ public class Act1GoblinTarget : MonoBehaviour
             transform.Rotate(0f, 180f, 0f);
         }
 
-        // Direct click detection while testing the goblin by itself
-        if (standaloneTestMode && state == State.Running && TryGetClickScreenPosition(out Vector2 screenPos))
-        {
-            Camera cam = Camera.main;
-            if (cam != null)
-            {
-                Ray ray = cam.ScreenPointToRay(screenPos);
-                if (Physics.Raycast(ray, out RaycastHit hit, 100f) && hit.collider.transform.IsChildOf(transform))
-                {
-                    TryShoot();
-                }
-            }
-        }
-
         if (state != State.Running)
             return;
 
@@ -131,25 +114,35 @@ public class Act1GoblinTarget : MonoBehaviour
     }
 
     /// <summary>
-    /// Call this whenever the player clicks/shoots this goblin.
-    /// Returns true if caught, false if it dodged or was already mid-reaction.
+    /// Returns true if the goblin was caught/hit, false if it dodged or was busy.
     /// </summary>
     public bool TryShoot()
     {
         if (state != State.Running)
             return false;
 
+        // Innocents never dodge—they get hit immediately and penalize the player
+        if (goblinType == GoblinType.Innocent)
+        {
+            StartCoroutine(CaughtRoutine());
+            HitResult?.Invoke(this, true);
+            return true;
+        }
+
         bool canDodge = dodgesUsed < maxDodgesPerGoblin
-                        && (dodgeSquishSprite != null || dodgeLongLegsSprite != null);
+                        && dodgeSprites != null
+                        && dodgeSprites.Length > 0;
 
         if (canDodge && UnityEngine.Random.value < dodgeChance)
         {
             dodgesUsed++;
             StartCoroutine(DodgeRoutine());
+            HitResult?.Invoke(this, false);
             return false;
         }
 
         StartCoroutine(CaughtRoutine());
+        HitResult?.Invoke(this, true);
         return true;
     }
 
@@ -173,21 +166,7 @@ public class Act1GoblinTarget : MonoBehaviour
         float dirX = movingRight ? 1f : -1f;
         transform.localPosition += Vector3.right * (dirX * currentSpeed * Time.deltaTime);
 
-        if (standaloneTestMode)
-        {
-            float offset = transform.localPosition.x - testOriginLocalPos.x;
-            if (movingRight && offset >= testPatrolHalfWidth)
-            {
-                movingRight = false;
-                ApplyFacing();
-            }
-            else if (!movingRight && offset <= -testPatrolHalfWidth)
-            {
-                movingRight = true;
-                ApplyFacing();
-            }
-        }
-        else if (useDestroyBoundary)
+        if (useDestroyBoundary)
         {
             bool pastEdge = movingRight
                 ? transform.localPosition.x >= destroyBoundaryX
@@ -203,23 +182,22 @@ public class Act1GoblinTarget : MonoBehaviour
         state = State.Dodging;
         onDodged?.Invoke();
 
-        // Pick 50/50 between Goomba Squish and Long Legs
-        bool useSquish;
-        if (dodgeSquishSprite != null && dodgeLongLegsSprite != null)
-            useSquish = UnityEngine.Random.value < 0.5f;
-        else
-            useSquish = dodgeSquishSprite != null;
+        // Pick a random dodge pose without repeating the last one
+        int index = UnityEngine.Random.Range(0, dodgeSprites.Length);
+        if (dodgeSprites.Length > 1 && index == lastDodgeIndex)
+            index = (index + 1) % dodgeSprites.Length;
+        lastDodgeIndex = index;
 
-        sr.sprite = useSquish ? dodgeSquishSprite : dodgeLongLegsSprite;
-        Debug.Log(useSquish ? "[Goblin] Dodged with GOOMBA SQUISH!" : "[Goblin] Dodged with LONG LEGS!");
+        sr.sprite = dodgeSprites[index];
 
-        // Quick cartoon snap-in squash/stretch
-        Vector3 popScale = useSquish
+        // Quick cartoon squash-and-stretch snap
+        bool stretchWide = (index % 2 == 0);
+        Vector3 popScale = stretchWide
             ? new Vector3(baseScale.x * 1.18f, baseScale.y * 0.85f, baseScale.z)
-            : new Vector3(baseScale.x * 0.9f, baseScale.y * 1.15f, baseScale.z);
+            : new Vector3(baseScale.x * 0.88f, baseScale.y * 1.15f, baseScale.z);
 
         float elapsed = 0f;
-        float snapTime = 0.1f;
+        float snapTime = 0.08f;
 
         while (elapsed < snapTime)
         {
@@ -229,10 +207,8 @@ public class Act1GoblinTarget : MonoBehaviour
         }
         transform.localScale = baseScale;
 
-        // Hold the funny dodge pose briefly so the player sees it
         yield return new WaitForSeconds(Mathf.Max(0.1f, dodgeDuration - snapTime));
 
-        // Resume running slightly faster
         currentSpeed *= postDodgeSpeedBoost;
         state = State.Running;
         if (runFrames != null && runFrames.Length > 0)
@@ -247,24 +223,25 @@ public class Act1GoblinTarget : MonoBehaviour
         if (hitDizzySprite != null)
             sr.sprite = hitDizzySprite;
 
-        Debug.Log("[Goblin] CAUGHT!");
         onCaught?.Invoke();
-        Caught?.Invoke(this);
 
         if (caughtParticles != null)
+        {
+            caughtParticles.transform.SetParent(null, true);
             caughtParticles.Play(true);
+            Destroy(caughtParticles.gameObject, 2f);
+        }
 
         Vector3 startPos = transform.localPosition;
         float elapsed = 0f;
 
-        // Startled hop + wobble + fade out
         while (elapsed < hitPopDuration)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / hitPopDuration);
 
             float arcY = Mathf.Sin(t * Mathf.PI) * hitHopHeight;
-            float wobbleZ = Mathf.Sin(t * 40f) * 10f * (1f - t);
+            float wobbleZ = Mathf.Sin(t * 35f) * 8f * (1f - t);
 
             transform.localPosition = startPos + Vector3.up * arcY;
             transform.localRotation = Quaternion.Euler(0f, 0f, wobbleZ);
@@ -272,64 +249,12 @@ public class Act1GoblinTarget : MonoBehaviour
             yield return null;
         }
 
-        transform.localRotation = Quaternion.identity;
-
-        if (standaloneTestMode)
-        {
-            sr.enabled = false;
-            yield return new WaitForSeconds(testRespawnDelay);
-            ResetForStandaloneTest();
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-
-    private void ResetForStandaloneTest()
-    {
-        transform.localPosition = testOriginLocalPos;
-        transform.localRotation = Quaternion.identity;
-        transform.localScale = baseScale;
-        currentSpeed = moveSpeed;
-        dodgesUsed = 0;
-        sr.color = Color.white;
-        sr.enabled = true;
-        if (targetCollider != null) targetCollider.enabled = true;
-
-        state = State.Running;
-        if (runFrames != null && runFrames.Length > 0)
-            sr.sprite = runFrames[0];
+        Destroy(gameObject);
     }
 
     private void ApplyFacing()
     {
         if (sr != null)
             sr.flipX = !movingRight;
-    }
-
-    private bool TryGetClickScreenPosition(out Vector2 screenPos)
-    {
-#if ENABLE_INPUT_SYSTEM
-        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
-        {
-            screenPos = Touchscreen.current.primaryTouch.position.ReadValue();
-            return true;
-        }
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            screenPos = Mouse.current.position.ReadValue();
-            return true;
-        }
-#endif
-#if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetMouseButtonDown(0))
-        {
-            screenPos = Input.mousePosition;
-            return true;
-        }
-#endif
-        screenPos = Vector2.zero;
-        return false;
     }
 }
