@@ -253,7 +253,9 @@
           },
           {
             "name": "LineRenderer",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Scene AR/Act4_Sapin_AR.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },

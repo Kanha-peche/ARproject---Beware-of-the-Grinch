@@ -196,6 +196,13 @@ extern void U3CRevealKeyAfterDelayU3Ed__65_MoveNext_mCD4E344FAD173957003091B56D8
 extern void U3CRevealKeyAfterDelayU3Ed__65_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m0B4B1ED35718EC2FDCD953BB50EAF79767C715A7 (void);
 extern void U3CRevealKeyAfterDelayU3Ed__65_System_Collections_IEnumerator_Reset_m6C18EB11B5F4E29508A4F96E71CD977B007AFA77 (void);
 extern void U3CRevealKeyAfterDelayU3Ed__65_System_Collections_IEnumerator_get_Current_m854E64396176BAD0F32568A41D3AE99C8DF651B7 (void);
+extern void Act4GiftARPlace_Awake_m7EAEC76F07103CBE6771A81244E2257073E64B5F (void);
+extern void Act4GiftARPlace_Start_mB642AC016EB3D656A6D9BA6043F84957402E6ACC (void);
+extern void Act4GiftARPlace_Update_m9CC77CFC7D4198B2746955661B0FB4EE3D083417 (void);
+extern void Act4GiftARPlace_TryGetTapPosition_m8AFAEC06C415CA5AC0CAB2EC2D2BDAA5EA09DB2D (void);
+extern void Act4GiftARPlace_PlaceGiftAt_m2EF5A50C3EDD10F181C8B545A6CF8BB274396372 (void);
+extern void Act4GiftARPlace__ctor_m3CFA9E2850448C6D2227422608C0737D77D57520 (void);
+extern void Act4GiftARPlace__cctor_mD6D7DCC50DEFA5C674B568352A7EE910E1BAC558 (void);
 extern void Act4GiftTremble_Awake_m7E041FE35F4B6B70ED26DC611511950899F175FB (void);
 extern void Act4GiftTremble_CacheBasePose_mC6F5C82E889101F35FB0D9CDBE7B758A591AD927 (void);
 extern void Act4GiftTremble_Update_mCA17560E04E0A5302601340069162E155ED10EAF (void);
@@ -358,7 +365,7 @@ extern void U3CWaitUntilNextCardU3Ed__36_MoveNext_mEB6BA70FAED1CFCFF4A723EA3EAB8
 extern void U3CWaitUntilNextCardU3Ed__36_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mDB2315FB1F67F06B37604285AD8F003E282D1607 (void);
 extern void U3CWaitUntilNextCardU3Ed__36_System_Collections_IEnumerator_Reset_m5E5CC9DFDC8C17DB423A7C7ECBCD4342A7754633 (void);
 extern void U3CWaitUntilNextCardU3Ed__36_System_Collections_IEnumerator_get_Current_mE7D77BA338B271D9E95117683B19436CFFF37229 (void);
-static Il2CppMethodPointer s_methodPointers[351] = 
+static Il2CppMethodPointer s_methodPointers[358] = 
 {
 	Act1AlienMover_Setup_m29C1461409915206E971928F5493A7410C851587,
 	Act1AlienMover_Update_m328377E99F0B821E767793921D40562AF12D97E4,
@@ -549,6 +556,13 @@ static Il2CppMethodPointer s_methodPointers[351] =
 	U3CRevealKeyAfterDelayU3Ed__65_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m0B4B1ED35718EC2FDCD953BB50EAF79767C715A7,
 	U3CRevealKeyAfterDelayU3Ed__65_System_Collections_IEnumerator_Reset_m6C18EB11B5F4E29508A4F96E71CD977B007AFA77,
 	U3CRevealKeyAfterDelayU3Ed__65_System_Collections_IEnumerator_get_Current_m854E64396176BAD0F32568A41D3AE99C8DF651B7,
+	Act4GiftARPlace_Awake_m7EAEC76F07103CBE6771A81244E2257073E64B5F,
+	Act4GiftARPlace_Start_mB642AC016EB3D656A6D9BA6043F84957402E6ACC,
+	Act4GiftARPlace_Update_m9CC77CFC7D4198B2746955661B0FB4EE3D083417,
+	Act4GiftARPlace_TryGetTapPosition_m8AFAEC06C415CA5AC0CAB2EC2D2BDAA5EA09DB2D,
+	Act4GiftARPlace_PlaceGiftAt_m2EF5A50C3EDD10F181C8B545A6CF8BB274396372,
+	Act4GiftARPlace__ctor_m3CFA9E2850448C6D2227422608C0737D77D57520,
+	Act4GiftARPlace__cctor_mD6D7DCC50DEFA5C674B568352A7EE910E1BAC558,
 	Act4GiftTremble_Awake_m7E041FE35F4B6B70ED26DC611511950899F175FB,
 	Act4GiftTremble_CacheBasePose_mC6F5C82E889101F35FB0D9CDBE7B758A591AD927,
 	Act4GiftTremble_Update_mCA17560E04E0A5302601340069162E155ED10EAF,
@@ -715,9 +729,9 @@ static Il2CppMethodPointer s_methodPointers[351] =
 extern void Goal__ctor_m4452076EE88E564D97BBDD12E7011CAF34E275A3_AdjustorThunk (void);
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[1] = 
 {
-	{ 0x06000144, Goal__ctor_m4452076EE88E564D97BBDD12E7011CAF34E275A3_AdjustorThunk },
+	{ 0x0600014B, Goal__ctor_m4452076EE88E564D97BBDD12E7011CAF34E275A3_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[351] = 
+static const int32_t s_InvokerIndices[358] = 
 {
 	2005,
 	16312,
@@ -911,6 +925,13 @@ static const int32_t s_InvokerIndices[351] =
 	16312,
 	16312,
 	16312,
+	8482,
+	6308,
+	16312,
+	28328,
+	16312,
+	16312,
+	16312,
 	12461,
 	16312,
 	16312,
@@ -1075,7 +1096,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	351,
+	358,
 	s_methodPointers,
 	1,
 	s_adjustorThunks,
