@@ -46,7 +46,17 @@ public class GameManager : MonoBehaviour
         public Vector3 localPositionOffset;
         public Vector3 localEulerOffset;
 
-        [Tooltip("Appelé quand l'ancre est reconnue : charge l'activité sur ce spawn.")]
+        [Header("Activité")]
+        [Tooltip("Prefab de l'activité. Il est instancié sous le spawn, seulement quand l'ancre est reconnue.")]
+        public GameObject activityPrefab;
+        [Tooltip("Recentre le prefab sur le spawn : ses meshes sont posés sur le spawn (centre en X/Z, bas en Y), " +
+                 "quel que soit l'endroit où ils se trouvaient dans la scène d'origine du prefab.")]
+        public bool recenterActivityOnSpawn = true;
+        [Tooltip("Réglage fin de la position de l'activité par rapport au spawn (repère du spawn).")]
+        public Vector3 activityOffset;
+        public Vector3 activityEulerOffset;
+
+        [Tooltip("Appelé quand l'ancre est reconnue : l'activité est chargée sur ce spawn.")]
         public UnityEvent<Transform> onResolved;
 
         [NonSerialized] public ARAnchor localAnchor;
@@ -58,6 +68,7 @@ public class GameManager : MonoBehaviour
         [NonSerialized] public Quaternion originalLocalRot;
         [NonSerialized] public bool parentSaved;
         [NonSerialized] public bool resolved;
+        [NonSerialized] public GameObject activityInstance;
         [NonSerialized] public bool hasRecaledOffset;
         [NonSerialized] public Vector3 recaledPosition;
         [NonSerialized] public Quaternion recaledRotation = Quaternion.identity;
@@ -86,7 +97,9 @@ public class GameManager : MonoBehaviour
     [Header("Version du build")]
     [Tooltip("Build limité au Calage : placer les ancres, les héberger (Cloud Anchors) et enregistrer leurs coordonnées " +
              "dans _json/ancres.json. Le Jeu (et sa recherche automatique des ancres) est désactivé et son bouton masqué.")]
-    [SerializeField] bool calageOnlyBuild = true;
+    [SerializeField] bool calageOnlyBuild = false;
+    [Tooltip("Lance le Jeu dès le démarrage, sans bouton : l'application cherche les ancres toute seule.")]
+    [SerializeField] bool autoStartGame = true;
 
     [Header("Jeu : recalage automatique (résolution des ancres)")]
     [SerializeField] int maxRetries = 3;
@@ -181,6 +194,13 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (autoStartGame)
+        {
+            SetStatus("Chargement des ancres...");
+            StartCoroutine(AutoStartGame());
+            return;
+        }
+
         SetStatus("Appuie sur Jeu pour retrouver les ancres, ou sur Calage (développeur) pour les placer.");
         StartCoroutine(RefreshReadyFromFile());
     }
@@ -198,6 +218,17 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    IEnumerator AutoStartGame()
+    {
+        yield return RefreshReadyFromFile();
+        if (!GameReady)
+        {
+            SetStatus("Aucun ancres.json dans l'application : impossible de retrouver les ancres.");
+            yield break;
+        }
+        StartGame();
+    }
+
     /// <summary>Le bouton Jeu est accessible dès qu'un ancres.json contenant des IDs existe.</summary>
     IEnumerator RefreshReadyFromFile()
     {
@@ -208,7 +239,7 @@ public class GameManager : MonoBehaviour
         }
 
         AnchorFile file = null;
-        yield return AnchorStore.Load(f => file = f);
+        yield return AnchorStore.Load(f => file = f, preferShipped: true);
         SetReady(HasAnyId(file));
     }
 
@@ -656,7 +687,8 @@ public class GameManager : MonoBehaviour
     IEnumerator GameRoutine()
     {
         AnchorFile file = null;
-        yield return AnchorStore.Load(f => file = f);
+        // Jeu : le fichier livré avec l'application (recalé dans Unity) est la référence.
+        yield return AnchorStore.Load(f => file = f, preferShipped: true);
         ApplyFile(file);
 
         if (Simulating)
@@ -672,6 +704,7 @@ public class GameManager : MonoBehaviour
                     slot.marker.transform.position = slot.spawnPoint.position;
                 }
                 slot.resolved = true;
+                LoadActivity(slot);
                 NotifyActivityLoaded(slot);
             }
             RefreshVisibility();
@@ -803,11 +836,91 @@ public class GameManager : MonoBehaviour
         if (slot.marker != null) Destroy(slot.marker);
         slot.marker = showMarkersInGame ? CreateMarker(anchors.IndexOf(slot), anchor.transform, localPos) : null;
 
+        LoadActivity(slot);
         Debug.Log($"[GameManager] Ancre '{slot.label}' reconnue : activité chargée.");
         NotifyActivityLoaded(slot);
 
         RefreshVisibility();
         UpdateGameStatus();
+    }
+
+    // ------------------------------------------------------------------ activités
+
+    /// <summary>Instancie le prefab de l'activité sous le spawn (déjà placé sur l'ancre).</summary>
+    void LoadActivity(AnchorSlot slot)
+    {
+        if (slot.activityPrefab == null || slot.spawnPoint == null || slot.activityInstance != null)
+            return;
+
+        GameObject instance = Instantiate(slot.activityPrefab, slot.spawnPoint);
+        instance.name = slot.activityPrefab.name;
+        instance.transform.localPosition = Vector3.zero;
+        instance.transform.localRotation = Quaternion.identity;
+
+        if (slot.recenterActivityOnSpawn)
+            RecenterOnSpawn(instance, slot.spawnPoint);
+
+        // Réglage fin, dans le repère du spawn.
+        instance.transform.position += slot.spawnPoint.TransformVector(slot.activityOffset);
+        instance.transform.rotation = slot.spawnPoint.rotation * Quaternion.Euler(slot.activityEulerOffset);
+
+        slot.activityInstance = instance;
+        Debug.Log($"[GameManager] Activité '{instance.name}' chargée sur '{slot.label}'.");
+    }
+
+    void UnloadActivity(AnchorSlot slot)
+    {
+        if (slot.activityInstance != null)
+            Destroy(slot.activityInstance);
+        slot.activityInstance = null;
+    }
+
+    /// <summary>
+    /// Les prefabs d'activité viennent de scènes où leur contenu était posé n'importe où (ex. à 13 km de
+    /// l'origine). On les ramène sur le spawn : centre des meshes en X/Z, bas des meshes à la hauteur du spawn.
+    /// Les interfaces (Canvas) sont ignorées. Les objets inactifs comptent : ils apparaîtront pendant l'activité.
+    /// </summary>
+    static void RecenterOnSpawn(GameObject instance, Transform spawn)
+    {
+        if (!TryGetMeshBounds(instance, out Bounds bounds))
+            return;
+
+        Vector3 target = spawn.position;
+        Vector3 delta = new Vector3(target.x - bounds.center.x, target.y - bounds.min.y, target.z - bounds.center.z);
+        instance.transform.position += delta;
+    }
+
+    static bool TryGetMeshBounds(GameObject root, out Bounds bounds)
+    {
+        var points = new List<Vector3>();
+
+        void Add(Bounds local, Transform t)
+        {
+            // Boîte locale -> 8 coins en monde (indépendant de l'état actif de l'objet).
+            Vector3 c = local.center, e = local.extents;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = c + new Vector3((i & 1) == 0 ? -e.x : e.x, (i & 2) == 0 ? -e.y : e.y, (i & 4) == 0 ? -e.z : e.z);
+                points.Add(t.TransformPoint(corner));
+            }
+        }
+
+        foreach (var mf in root.GetComponentsInChildren<MeshFilter>(true))
+            if (mf.sharedMesh != null && mf.GetComponent<Renderer>() != null && mf.GetComponentInParent<Canvas>(true) == null)
+                Add(mf.sharedMesh.bounds, mf.transform);
+
+        foreach (var sk in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            if (sk.sharedMesh != null && sk.GetComponentInParent<Canvas>(true) == null)
+                Add(sk.sharedMesh.bounds, sk.transform);
+
+        bounds = default;
+        if (points.Count == 0)
+            return false;
+
+        bounds = new Bounds(points[0], Vector3.zero);
+        for (int i = 1; i < points.Count; i++)
+            bounds.Encapsulate(points[i]);
+        return true;
     }
 
     void NotifyActivityLoaded(AnchorSlot slot)
@@ -920,6 +1033,7 @@ public class GameManager : MonoBehaviour
 
     void DestroyCloudAnchor(AnchorSlot slot)
     {
+        UnloadActivity(slot);
         if (slot.marker != null) Destroy(slot.marker);
         slot.marker = null;
 

@@ -67,7 +67,8 @@ public static class AnchorStore
     }
 
     /// <summary>Charge le fichier le plus récent. Le callback reçoit null s'il n'y en a aucun.</summary>
-    public static IEnumerator Load(Action<AnchorFile> done)
+    /// <param name="preferShipped">Jeu : le fichier livré dans StreamingAssets et recalé dans Unity est prioritaire, même si un fichier plus récent traîne sur le téléphone (ex. un Calage sans recalage).</param>
+    public static IEnumerator Load(Action<AnchorFile> done, bool preferShipped = false)
     {
         AnchorFile persistent = null;
         if (File.Exists(PersistentPath))
@@ -89,7 +90,10 @@ public static class AnchorStore
         yield return null;
 #endif
 
-        done(Newest(persistent, streaming));
+        if (preferShipped && streaming != null && streaming.recaled)
+            done(streaming);
+        else
+            done(Newest(persistent, streaming));
     }
 
     public static AnchorFile Parse(string json)

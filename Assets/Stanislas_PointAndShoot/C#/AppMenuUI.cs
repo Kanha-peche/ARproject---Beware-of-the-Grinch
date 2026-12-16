@@ -49,8 +49,8 @@ public class AppMenuUI : MonoBehaviour
         if (gameManager == null)
             return;
 
-        calageButton.onClick.AddListener(gameManager.StartCalage);
-        jeuButton.onClick.AddListener(gameManager.StartGame);
+        if (calageButton != null) calageButton.onClick.AddListener(gameManager.StartCalage);
+        if (jeuButton != null) jeuButton.onClick.AddListener(gameManager.StartGame);
         if (validateAnchorButton != null) validateAnchorButton.onClick.AddListener(gameManager.ValidateAnchor);
         if (undoButton != null) undoButton.onClick.AddListener(gameManager.UndoLastAnchor);
         if (restartButton != null) restartButton.onClick.AddListener(gameManager.StartCalage);
@@ -73,8 +73,8 @@ public class AppMenuUI : MonoBehaviour
         if (gameManager == null)
             return;
 
-        calageButton.onClick.RemoveListener(gameManager.StartCalage);
-        jeuButton.onClick.RemoveListener(gameManager.StartGame);
+        if (calageButton != null) calageButton.onClick.RemoveListener(gameManager.StartCalage);
+        if (jeuButton != null) jeuButton.onClick.RemoveListener(gameManager.StartGame);
         if (validateAnchorButton != null) validateAnchorButton.onClick.RemoveListener(gameManager.ValidateAnchor);
         if (undoButton != null) undoButton.onClick.RemoveListener(gameManager.UndoLastAnchor);
         if (restartButton != null) restartButton.onClick.RemoveListener(gameManager.StartCalage);
@@ -105,20 +105,26 @@ public class AppMenuUI : MonoBehaviour
     }
 
     void OnPhaseChanged(AppPhase _) => Refresh();
-    void OnStatusChanged(string text) => statusText.text = text;
+    void OnStatusChanged(string text)
+    {
+        if (statusText != null) statusText.text = text;
+    }
     void OnGameReadyChanged(bool _) => Refresh();
 
     void Refresh()
     {
-        statusText.text = gameManager.Status;
-        // Build limité au Calage : le bouton Jeu est masqué.
-        jeuButton.gameObject.SetActive(!gameManager.CalageOnlyBuild);
-        jeuButton.interactable = gameManager.GameReady;
+        if (statusText != null) statusText.text = gameManager.Status;
+        if (jeuButton != null)
+        {
+            // Build limité au Calage : le bouton Jeu est masqué.
+            jeuButton.gameObject.SetActive(!gameManager.CalageOnlyBuild);
+            jeuButton.interactable = gameManager.GameReady;
+        }
         if (calageTools != null)
             calageTools.SetActive(gameManager.Phase == AppPhase.Calage);
 
-        Tint(calageButton, gameManager.Phase == AppPhase.Calage);
-        Tint(jeuButton, gameManager.Phase == AppPhase.Jeu);
+        if (calageButton != null) Tint(calageButton, gameManager.Phase == AppPhase.Calage);
+        if (jeuButton != null) Tint(jeuButton, gameManager.Phase == AppPhase.Jeu);
     }
 
     void Tint(Button button, bool active)
