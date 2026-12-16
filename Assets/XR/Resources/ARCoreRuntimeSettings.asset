@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ARCoreRuntimeSettings
   m_EditorClassIdentifier: 
   m_EnableCloudAnchors: 1
-  m_AuthorizationType: 0
+  m_AuthorizationType: 1
   m_ApiKey: AIzaSyC8j-EMyrk7j25QkGwQp2INRY24mBAJOsc
