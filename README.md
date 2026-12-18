@@ -175,4 +175,4 @@ Projet réalisé par les étudiants du **Master 2 MTI3D — ENSAM**.
 
 Contributeurs GitHub : **Chrismeyer84**, **Inalys**, **Kanha-peche**.
 
-P.S : Le projet fonctionnel a été push sur la branche : Stanislas_PointAndShoot (je sais pas si le main a tout les fichier nécessaires ¯\_(ツ)_/¯ )
+P.S : Le projet fonctionnel a été push sur la branche : Stanislas_PointAndShoot (je sais pas si le main a tout les fichier nécessaires ¯\\_(ツ)_/¯ )
