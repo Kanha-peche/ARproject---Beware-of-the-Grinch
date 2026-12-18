@@ -52,6 +52,12 @@ public class GameManager : MonoBehaviour
         [Tooltip("Recentre le prefab sur le spawn : ses meshes sont posés sur le spawn (centre en X/Z, bas en Y), " +
                  "quel que soit l'endroit où ils se trouvaient dans la scène d'origine du prefab.")]
         public bool recenterActivityOnSpawn = true;
+        [Tooltip("Objet supplémentaire posé au sol sur le spawn, tourné vers le joueur (ex. le sac BagTargetGroup de " +
+                 "l'activité 2, que l'ancre de la scène d'origine plaçait au toucher). Détruit avec l'activité.")]
+        public GameObject extraPrefab;
+        [Tooltip("Objets du prefab à activer au chargement (par nom). Certains prefabs sont livrés avec leur contenu " +
+                 "désactivé, que la scène d'origine activait à la main (ex. la bombe de l'activité 3).")]
+        public string[] activateOnLoad;
         [Tooltip("Réglage fin de la position de l'activité par rapport au spawn (repère du spawn).")]
         public Vector3 activityOffset;
         public Vector3 activityEulerOffset;
@@ -96,14 +102,27 @@ public class GameManager : MonoBehaviour
 
     [Header("Version du build")]
     [Tooltip("Build limité au Calage : placer les ancres, les héberger (Cloud Anchors) et enregistrer leurs coordonnées " +
-             "dans _json/ancres.json. Le Jeu (et sa recherche automatique des ancres) est désactivé et son bouton masqué.")]
+             "dans _json/ancres.json. Le Jeu (et sa recherche automatique des ancres) est désactivé. " +
+             "Les boutons de Calage (Calage, Valider l'ancre, Annuler) n'apparaissent que si Auto Start Game est décoché.")]
     [SerializeField] bool calageOnlyBuild = false;
-    [Tooltip("Lance le Jeu dès le démarrage, sans bouton : l'application cherche les ancres toute seule.")]
+    [Tooltip("Lance le Jeu dès le démarrage, sans bouton : l'application cherche les ancres toute seule. " +
+             "À décocher (avec Calage Only Build coché) pour poser de nouvelles ancres.")]
     [SerializeField] bool autoStartGame = true;
 
     [Header("Jeu : recalage automatique (résolution des ancres)")]
     [SerializeField] int maxRetries = 3;
     [SerializeField] float retryDelaySeconds = 3f;
+    [Header("Jeu : une seule activité à la fois")]
+    [Tooltip("Toutes les ancres sont cherchées en même temps, mais une seule activité tourne à la fois : la première " +
+             "ancre reconnue. Une autre ancre reconnue prend le relais quand le joueur est à moins de cette distance (m, à plat) de son spawn " +
+             "et nettement plus près d'elle que de l'activité en cours.")]
+    [SerializeField, Min(1f)] float activityEnterMeters = 3f;
+    [Tooltip("Marge (m) : une autre activité ne prend le relais que si elle est plus proche d'au moins cette distance.")]
+    [SerializeField, Min(0.25f)] float activitySwitchMarginMeters = 1f;
+    [Tooltip("L'activité en cours est déchargée quand le joueur s'en éloigne de plus de cette distance (m, à plat).")]
+    [SerializeField, Min(2f)] float activityLeaveMeters = 6f;
+    [Tooltip("Éditeur (simulation) : une ancre est reconnue quand la caméra est à moins de cette distance (m) de son spawn.")]
+    [SerializeField, Min(0.5f)] float simulatedRecognitionMeters = 3f;
 
     [Header("Sphères de contrôle")]
     [Tooltip("Matériau des sphères (URP/Lit ou Unlit). Une couleur différente est appliquée par ancre.")]
@@ -162,6 +181,7 @@ public class GameManager : MonoBehaviour
 
     // ---- état Jeu
     bool allResolvedNotified;
+    AnchorSlot currentSlot;                // l'activité en cours (une seule à la fois)
 
     static bool InEditor
     {
@@ -190,7 +210,15 @@ public class GameManager : MonoBehaviour
 
         if (calageOnlyBuild)
         {
+            if (autoStartGame)
+            {
+                // Pas d'interface de Calage dans ce cas : elle demande Auto Start Game décoché.
+                SetStatus("Build Calage : décoche « Auto Start Game » pour afficher les boutons de calage.");
+                return;
+            }
+
             SetStatus("Appuie sur Calage pour placer les ancres sur les plans ciblés.");
+            CalageToolsUI.Create(this);
             return;
         }
 
@@ -213,6 +241,7 @@ public class GameManager : MonoBehaviour
                 UpdateCalage();
                 break;
             case AppPhase.Jeu:
+                UpdateCurrentActivity();
                 RefreshVisibility();
                 break;
         }
@@ -301,6 +330,7 @@ public class GameManager : MonoBehaviour
         StopRunningWork();
         ClearCalagePreviews();
         allResolvedNotified = false;
+        currentSlot = null;
         SetPhase(AppPhase.Jeu);
         StartCoroutine(GameRoutine());
     }
@@ -693,23 +723,10 @@ public class GameManager : MonoBehaviour
 
         if (Simulating)
         {
-            // Éditeur : pas d'ARCore, on active les spawns tels quels (ils sont déjà bien placés dans la scène).
-            for (int i = 0; i < anchors.Count; i++)
-            {
-                var slot = anchors[i];
-                if (slot.spawnPoint == null || slot.resolved) continue;
-                if (showMarkersInGame)
-                {
-                    slot.marker = CreateMarker(i, null, Vector3.zero);
-                    slot.marker.transform.position = slot.spawnPoint.position;
-                }
-                slot.resolved = true;
-                LoadActivity(slot);
-                NotifyActivityLoaded(slot);
-            }
-            RefreshVisibility();
+            // Éditeur : pas d'ARCore. Une ancre est « reconnue » quand la caméra s'approche de son spawn.
             UpdateGameStatus();
             onGameStarted?.Invoke();
+            StartCoroutine(SimulationRoutine());
             yield break;
         }
 
@@ -735,7 +752,7 @@ public class GameManager : MonoBehaviour
         UpdateGameStatus();
         onGameStarted?.Invoke();
 
-        // Toutes les ancres sont cherchées en même temps : la première zone scannée charge son activité.
+        // Toutes les ancres sont cherchées en même temps (aucune n'est « sautée ») ; une seule activité tourne à la fois.
         foreach (var slot in anchors)
             if (!slot.resolved && slot.spawnPoint != null && !string.IsNullOrWhiteSpace(slot.cloudAnchorId))
                 StartCoroutine(ResolveRoutine(slot));
@@ -772,14 +789,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Cherche une ancre : la promesse reste en attente tant qu'elle n'est pas reconnue (le joueur peut mettre un
+    /// moment à arriver dans la bonne zone). Toutes les ancres sont cherchées en parallèle.
+    /// </summary>
     IEnumerator ResolveRoutine(AnchorSlot slot)
     {
         string id = slot.cloudAnchorId.Trim();
 
         for (int attempt = 0; attempt <= maxRetries; attempt++)
         {
-            // La promesse reste en attente tant que l'ancre n'est pas reconnue : le joueur peut mettre
-            // un moment à arriver dans la bonne zone.
             slot.promise = anchorManager.ResolveCloudAnchorAsync(id);
             yield return slot.promise;
 
@@ -809,6 +828,109 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>Éditeur : une ancre est « reconnue » quand la caméra s'approche de son spawn.</summary>
+    IEnumerator SimulationRoutine()
+    {
+        while (Phase == AppPhase.Jeu)
+        {
+            Transform cam = GetCameraTransform();
+            if (cam != null)
+            {
+                foreach (var slot in anchors)
+                {
+                    if (slot.spawnPoint == null || slot.resolved) continue;
+                    if (HorizontalDistance(cam.position, slot.spawnPoint.position) < simulatedRecognitionMeters)
+                        SimulateResolved(slot);
+                }
+            }
+            yield return null;
+        }
+    }
+
+    /// <summary>Distance à plat (X/Z) : la caméra est à hauteur d'épaule, le spawn au sol.</summary>
+    static float HorizontalDistance(Vector3 a, Vector3 b)
+    {
+        a.y = 0f; b.y = 0f;
+        return Vector3.Distance(a, b);
+    }
+
+    void SimulateResolved(AnchorSlot slot)
+    {
+        if (showMarkersInGame)
+        {
+            slot.marker = CreateMarker(anchors.IndexOf(slot), null, Vector3.zero);
+            slot.marker.transform.position = slot.spawnPoint.position;
+        }
+        slot.resolved = true;
+        if (currentSlot == null)
+            SwitchActivity(slot);
+        else
+            UpdateGameStatus();
+        RefreshVisibility();
+    }
+
+    /// <summary>
+    /// Une seule activité tourne à la fois. La première ancre reconnue prend la place ; ensuite une autre ne la
+    /// remplace que si le joueur est près d'elle et nettement plus près d'elle que de l'activité en cours.
+    /// Quand le joueur s'éloigne de tout, l'activité est déchargée (son interface ne reste pas à l'écran).
+    /// Une ancre reconnue reste suivie : elle redémarre son activité quand le joueur revient.
+    /// </summary>
+    void UpdateCurrentActivity()
+    {
+        Transform cam = GetCameraTransform();
+        if (cam == null)
+            return;
+
+        if (currentSlot != null)
+        {
+            bool lost = !currentSlot.resolved || currentSlot.spawnPoint == null;
+            if (lost || HorizontalDistance(cam.position, currentSlot.spawnPoint.position) > activityLeaveMeters)
+            {
+                SwitchActivity(null);
+                return;
+            }
+        }
+
+        AnchorSlot best = null;
+        float bestDistance = float.MaxValue;
+        foreach (var s in anchors)
+        {
+            if (!s.resolved || s.spawnPoint == null || s == currentSlot) continue;
+            if (s.anchor != null && s.anchor.trackingState == TrackingState.None) continue;
+            float d = HorizontalDistance(cam.position, s.spawnPoint.position);
+            if (d < bestDistance) { bestDistance = d; best = s; }
+        }
+        if (best == null || bestDistance > activityEnterMeters)
+            return;
+
+        if (currentSlot == null ||
+            bestDistance + activitySwitchMarginMeters < HorizontalDistance(cam.position, currentSlot.spawnPoint.position))
+            SwitchActivity(best);
+    }
+
+    /// <summary>Décharge l'activité en cours et charge celle de « slot » (null : plus aucune activité).</summary>
+    void SwitchActivity(AnchorSlot slot)
+    {
+        if (slot == currentSlot)
+            return;
+
+        if (currentSlot != null)
+        {
+            Debug.Log($"[GameManager] Activité '{currentSlot.label}' déchargée.");
+            UnloadActivity(currentSlot);
+        }
+
+        currentSlot = slot;
+        if (slot != null)
+        {
+            LoadActivity(slot);
+            NotifyActivityLoaded(slot);
+        }
+
+        RefreshVisibility();
+        UpdateGameStatus();
+    }
+
     /// <summary>L'ancre est reconnue : le spawn de l'activité se place dessus et l'activité est chargée.</summary>
     void OnResolved(AnchorSlot slot, ARCloudAnchor anchor)
     {
@@ -836,12 +958,13 @@ public class GameManager : MonoBehaviour
         if (slot.marker != null) Destroy(slot.marker);
         slot.marker = showMarkersInGame ? CreateMarker(anchors.IndexOf(slot), anchor.transform, localPos) : null;
 
-        LoadActivity(slot);
-        Debug.Log($"[GameManager] Ancre '{slot.label}' reconnue : activité chargée.");
-        NotifyActivityLoaded(slot);
+        Debug.Log($"[GameManager] Ancre '{slot.label}' reconnue.");
+        if (currentSlot == null)
+            SwitchActivity(slot);      // la première ancre reconnue lance son activité
+        else
+            UpdateGameStatus();        // une autre activité tourne déjà : celle-ci attend
 
         RefreshVisibility();
-        UpdateGameStatus();
     }
 
     // ------------------------------------------------------------------ activités
@@ -863,6 +986,36 @@ public class GameManager : MonoBehaviour
         // Réglage fin, dans le repère du spawn.
         instance.transform.position += slot.spawnPoint.TransformVector(slot.activityOffset);
         instance.transform.rotation = slot.spawnPoint.rotation * Quaternion.Euler(slot.activityEulerOffset);
+
+        // Contenu livré désactivé dans le prefab, que la scène d'origine activait à la main.
+        if (slot.activateOnLoad != null && slot.activateOnLoad.Length > 0)
+        {
+            foreach (Transform t in instance.GetComponentsInChildren<Transform>(true))
+                if (Array.IndexOf(slot.activateOnLoad, t.name) >= 0)
+                    t.gameObject.SetActive(true);
+        }
+
+        // Activité 2 : le tutoriel s'affiche au chargement (la scène d'origine l'affichait quand le joueur
+        // posait le sac, ce que fait ici l'objet supplémentaire ci-dessous).
+        foreach (var ui in instance.GetComponentsInChildren<GiftTossUI>(true))
+            ui.showTutorialOnStart = true;
+
+        // Objet supplémentaire (ex. le sac) : posé au sol sur le spawn, tourné vers le joueur.
+        if (slot.extraPrefab != null)
+        {
+            Vector3 pos = slot.spawnPoint.position;
+            Quaternion rot = slot.spawnPoint.rotation;
+            Transform cam = GetCameraTransform();
+            if (cam != null)
+            {
+                Vector3 look = cam.position - pos;
+                look.y = 0f;
+                if (look.sqrMagnitude > 0.001f)
+                    rot = Quaternion.LookRotation(look);
+            }
+            GameObject extra = Instantiate(slot.extraPrefab, pos, rot, instance.transform);
+            extra.name = slot.extraPrefab.name;
+        }
 
         slot.activityInstance = instance;
         Debug.Log($"[GameManager] Activité '{instance.name}' chargée sur '{slot.label}'.");
@@ -948,17 +1101,15 @@ public class GameManager : MonoBehaviour
     void UpdateGameStatus()
     {
         int done = 0;
-        string last = null;
-        foreach (var s in anchors)
-            if (s.resolved) { done++; last = s.label; }
+        foreach (var slot in anchors)
+            if (slot.resolved) done++;
 
-        if (done == 0)
-            SetStatus("Scanne la zone d'une activité pour la faire apparaître.");
-        else if (done < anchors.Count)
-            SetStatus($"Activité chargée : « {last} ». Ancres reconnues : {done}/{anchors.Count}.\n" +
-                      "Continue d'explorer pour trouver les autres.");
+        if (currentSlot != null)
+            SetStatus($"Activité en cours : « {currentSlot.label} ».\nAncres reconnues : {done}/{anchors.Count}.");
+        else if (done > 0)
+            SetStatus($"Ancre reconnue ({done}/{anchors.Count}). Approche-toi de sa zone pour lancer l'activité.");
         else
-            SetStatus($"Toutes les ancres sont reconnues ({done}/{anchors.Count}). Bon jeu !");
+            SetStatus("Scanne la zone d'une activité pour la faire apparaître.");
     }
 
     void SetReady(bool ready)
@@ -989,7 +1140,7 @@ public class GameManager : MonoBehaviour
 
             if (slot.spawnPoint != null)
             {
-                bool show = Phase == AppPhase.Jeu && slot.resolved && (!hideWhenTrackingLost || tracked);
+                bool show = Phase == AppPhase.Jeu && slot.resolved && slot == currentSlot && (!hideWhenTrackingLost || tracked);
                 SetActiveIfChanged(slot.spawnPoint.gameObject, show);
             }
         }

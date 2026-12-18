@@ -622,13 +622,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 377247181}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.785, y: -3.87, z: -5.568}
+  m_LocalRotation: {x: -0, y: 0.096353285, z: -0, w: 0.99534726}
+  m_LocalPosition: {x: -9.047, y: -3.983, z: -5.106}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2136009968}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 11.058, z: 0}
 --- !u!1 &384559912
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,13 +661,15 @@ MonoBehaviour:
   anchorManager: {fileID: 84067675}
   raycastManager: {fileID: 84067670}
   anchors:
-  - label: Point and Shoot
+  - label: Shoot le Grinch !
     cloudAnchorId: 
     spawnPoint: {fileID: 2019843516}
     localPositionOffset: {x: 0, y: 0, z: 0}
     localEulerOffset: {x: 0, y: 0, z: 0}
-    activityPrefab: {fileID: 0}
+    activityPrefab: {fileID: 282733324722827725, guid: a21c86b6fae842248ba0ed853f96223d, type: 3}
     recenterActivityOnSpawn: 1
+    extraPrefab: {fileID: 0}
+    activateOnLoad: []
     activityOffset: {x: 0, y: 0, z: 0}
     activityEulerOffset: {x: 0, y: 0, z: 0}
     onResolved:
@@ -680,6 +682,8 @@ MonoBehaviour:
     localEulerOffset: {x: 0, y: 0, z: 0}
     activityPrefab: {fileID: 2370146751126725217, guid: f365f84c8b761ab449279e5b4aa0b937, type: 3}
     recenterActivityOnSpawn: 1
+    extraPrefab: {fileID: 2481373621674418273, guid: 01fe8c15ef1746b49b8e0c68b59c6c9e, type: 3}
+    activateOnLoad: []
     activityOffset: {x: 0, y: 0, z: 0}
     activityEulerOffset: {x: 0, y: 0, z: 0}
     onResolved:
@@ -692,6 +696,15 @@ MonoBehaviour:
     localEulerOffset: {x: 0, y: 0, z: 0}
     activityPrefab: {fileID: 2667390244861093115, guid: d78e3fcdfe31ada4984a5671620fae6d, type: 3}
     recenterActivityOnSpawn: 1
+    extraPrefab: {fileID: 0}
+    activateOnLoad:
+    - SM_Gift
+    - HUD_Objectives
+    - Code
+    - SM_GiftB
+    - SM_GiftB (1)
+    - SM_GiftC
+    - SM_GiftC (1)
     activityOffset: {x: 0, y: 0, z: 0}
     activityEulerOffset: {x: 0, y: 0, z: 0}
     onResolved:
@@ -704,6 +717,8 @@ MonoBehaviour:
     localEulerOffset: {x: 0, y: 0, z: 0}
     activityPrefab: {fileID: 3916944923770726698, guid: 54c9ec4af1bed0444b93c17be929adc9, type: 3}
     recenterActivityOnSpawn: 1
+    extraPrefab: {fileID: 0}
+    activateOnLoad: []
     activityOffset: {x: 0, y: 0, z: 0}
     activityEulerOffset: {x: 0, y: 0, z: 0}
     onResolved:
@@ -715,6 +730,10 @@ MonoBehaviour:
   autoStartGame: 1
   maxRetries: 3
   retryDelaySeconds: 3
+  activityEnterMeters: 1
+  activitySwitchMarginMeters: 1
+  activityLeaveMeters: 2
+  simulatedRecognitionMeters: 3
   markerMaterial: {fileID: 2100000, guid: 8be878575e3fa8d49a28f7e4123845ec, type: 2}
   markerDiameter: 0.15
   showMarkersInGame: 1
@@ -908,7 +927,7 @@ Transform:
   m_GameObject: {fileID: 832520715}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.178, y: -3.87, z: -5.396}
+  m_LocalPosition: {x: -11.285, y: -3.983, z: -5.129}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1233,7 +1252,7 @@ Transform:
   m_GameObject: {fileID: 1251583317}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.884, y: -4.76, z: -3.33}
+  m_LocalPosition: {x: -4.893, y: -5.032, z: -3.269}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1744,62 +1763,55 @@ MonoBehaviour:
   gameManager: {fileID: 384559913}
   warnResidualMeters: 0.5
   imported:
-    savedAtUtc: 2026-12-16T16:38:21.2326336Z
+    savedAtUtc: 2026-12-17T15:26:42.7012946Z
     recaled: 1
     anchors:
-    - label: Point and Shoot
-      cloudAnchorId: ua-fb782510010caa52cc8ca702bb1e2489
-      hostedAtUtc: 2026-12-16T15:49:41.7316900Z
+    - label: Shoot le Grinch !
+      cloudAnchorId: ua-18f61d02d2dda8f0a7e196e252129368
+      hostedAtUtc: 2026-12-17T15:10:35.6049260Z
       ttlDays: 365
-      calageSessionId: 2ad2a7cdc9e7448fb608c8b15088694a
-      position: {x: -16.458494, y: -5.3208666, z: 1.9871831}
-      rotation: {x: 0.0024421813, y: -0.642192, z: -0.0028535726, w: 0.7665347}
+      calageSessionId: 666f2429b31342dba3b68e62c450ba26
+      position: {x: 12.208984, y: -4.2081003, z: 7.080682}
+      rotation: {x: -0.00032336268, y: -0.9768604, z: -0.003293187, w: -0.21385244}
       hasOffset: 1
-      offsetPosition: {x: 0.0040628323, y: -0.6905773, z: -0.07674776}
-      offsetRotation: {x: -0.0004885476, y: 0.11964428, z: 0.0037240365, w: 0.9928098}
+      offsetPosition: {x: 0, y: 0, z: 0}
+      offsetRotation: {x: 0.0029634717, y: 0.6993376, z: 0.0014722364, w: 0.71478397}
     - label: Lancer de cadeaux (hotte)
-      cloudAnchorId: ua-0985343379fc59a64fe74ae15529baf9
-      hostedAtUtc: 2026-12-16T15:50:38.9296670Z
+      cloudAnchorId: ua-2191d7ccd454cafced14738589dc6898
+      hostedAtUtc: 2026-12-17T15:11:22.8971300Z
       ttlDays: 365
-      calageSessionId: 2ad2a7cdc9e7448fb608c8b15088694a
-      position: {x: -13.221167, y: -5.106288, z: 2.4824982}
-      rotation: {x: -0.001620099, y: -0.89160997, z: 0.004946649, w: -0.45277435}
+      calageSessionId: 666f2429b31342dba3b68e62c450ba26
+      position: {x: 15.034017, y: -3.930314, z: 10.655843}
+      rotation: {x: -0.002656281, y: 0.6656489, z: 0.003150642, w: 0.7462537}
       hasOffset: 1
-      offsetPosition: {x: 0.039789878, y: 0.16454916, z: -0.03521718}
-      offsetRotation: {x: -0.0013427992, y: 0.994209, z: -0.0050290106, w: 0.10733792}
+      offsetPosition: {x: 0, y: 0, z: 0}
+      offsetRotation: {x: -0.0012625078, y: -0.9856756, z: -0.0039228112, w: -0.16860235}
     - label: "D\xE9samor\xE7age bombe du Grinch"
-      cloudAnchorId: ua-86d63aa500d9b5d22241201d24aad07e
-      hostedAtUtc: 2026-12-16T15:51:01.4908530Z
+      cloudAnchorId: ua-023b87f5b1a5bd71f6cf9a1bc50b660b
+      hostedAtUtc: 2026-12-17T15:12:15.7250330Z
       ttlDays: 365
-      calageSessionId: 2ad2a7cdc9e7448fb608c8b15088694a
-      position: {x: -12.50091, y: -5.1205873, z: 3.5246391}
-      rotation: {x: -2.2425526e-17, y: 0.8507143, z: -3.629506e-17, w: 0.52562845}
+      calageSessionId: 666f2429b31342dba3b68e62c450ba26
+      position: {x: 13.822248, y: -3.970171, z: 12.405617}
+      rotation: {x: 0.0012067558, y: 0.4402275, z: -0.0006148816, w: 0.89788526}
       hasOffset: 1
-      offsetPosition: {x: -0.111456245, y: 0.17913866, z: -0.11253859}
-      offsetRotation: {x: 3.8602074e-17, y: -0.9997127, z: 1.8169087e-17, w: -0.023971966}
+      offsetPosition: {x: 0, y: 0, z: 0}
+      offsetRotation: {x: -0.0002480891, y: -0.98014355, z: 0.001331462, w: 0.19828503}
     - label: "Cl\xE9 (r\xE9compense)"
-      cloudAnchorId: ua-72f1dec88bc3c67ee2a34b7cde7368dd
-      hostedAtUtc: 2026-12-16T15:51:43.0311650Z
+      cloudAnchorId: ua-69038024d6a882ba67f0af6752da63b7
+      hostedAtUtc: 2026-12-17T15:13:06.3479980Z
       ttlDays: 365
-      calageSessionId: 2ad2a7cdc9e7448fb608c8b15088694a
-      position: {x: -12.644667, y: -6.178054, z: 9.18497}
-      rotation: {x: -3.977325e-17, y: 0.36184296, z: -1.5437746e-17, w: 0.9322391}
+      calageSessionId: 666f2429b31342dba3b68e62c450ba26
+      position: {x: 10.038371, y: -4.9462233, z: 14.487791}
+      rotation: {x: -0.00045892602, y: -0.18230139, z: 0.0008417071, w: 0.9832423}
       hasOffset: 1
-      offsetPosition: {x: 0.102151014, y: 0.34660482, z: -0.07315025}
-      offsetRotation: {x: 4.1751802e-17, y: -0.81205916, z: -8.776234e-18, w: 0.58357525}
+      offsetPosition: {x: 0, y: 0, z: 0}
+      offsetRotation: {x: -0.00047023667, y: -0.73692614, z: -0.0008354409, w: 0.6759727}
   fitted: 1
-  fitYawDegrees: 66.168365
-  fitTranslation: {x: -8.074841, y: 1.0714489, z: -18.53424}
+  fitYawDegrees: 120.12295
+  fitTranslation: {x: -12.768492, y: -0.0875479, z: 12.838488}
   report:
-  - "\xAB Point and Shoot \xBB : \xE9cart ancre / spawn = 0,69 m"
-  - "\xAB Lancer de cadeaux (hotte) \xBB : \xE9cart ancre / spawn = 0,17 m"
-  - "\xAB D\xE9samor\xE7age bombe du Grinch \xBB : \xE9cart ancre / spawn = 0,24
-    m"
-  - "\xAB Cl\xE9 (r\xE9compense) \xBB : \xE9cart ancre / spawn = 0,37 m"
-  - "Recalage : rotation 66,2\xB0 autour de Y, 4 point(s), \xE9cart max 0,69 m."
-  - "Attention : \xE9cart max > 0,5 m. Les ancres du terrain ne correspondent pas
-    aux spawns de la sc\xE8ne ; ajuste les spawns (ou refais le Calage) puis relance
-    Recaler."
+  - "D\xE9calage de position mis \xE0 0 : le spawn est plac\xE9 exactement sur l'ancre
+    (rotation conserv\xE9e)."
 --- !u!4 &1911680738
 Transform:
   m_ObjectHideFlags: 0
@@ -1977,7 +1989,7 @@ Transform:
   m_GameObject: {fileID: 2019843515}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.89, y: -4.94, z: -2.751}
+  m_LocalPosition: {x: -12.893, y: -4.407, z: -1.742}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
